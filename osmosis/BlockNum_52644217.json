@@ -1,0 +1,659 @@
+{
+    "block_info": {
+        "block_id": {
+            "hash": "59E2980AF859C86EB79A5BDAA1A37C6A1387F49A45262EE93E72F646AB9864A3",
+            "parts": {
+                "total": 1,
+                "hash": "2D78C75A3BD0B2C6E330AE768FCC83B4631AA329252AC79FCABD96155E9A60A9"
+            }
+        },
+        "block": {
+            "header": {
+                "version": {
+                    "block": "11"
+                },
+                "chain_id": "osmosis-1",
+                "height": "52644217",
+                "time": "2026-01-11T20:56:23.868620002Z",
+                "last_block_id": {
+                    "hash": "9388313BDDF2D639B4778F7482C85D86ADA5C2DA51E496FB3A258C901E8AA875",
+                    "parts": {
+                        "total": 1,
+                        "hash": "F515825576D9FA469AB060C91BD699EF56501F1E6434E582B46DD84A2DD0B192"
+                    }
+                },
+                "last_commit_hash": "79FAD4B5A8483EA0BB7AC15333CB38CFE65132476BC0163956D7C79B58EA8D54",
+                "data_hash": "27733C7E9FCC7D71C4BA6F5DBDD7A57EB8FC4DC99295C23935C984342961B5DF",
+                "validators_hash": "EB368B085B9CE2BEC164E5EC963EEC2C40600C22C93F986A6325A682E5F15432",
+                "next_validators_hash": "EB368B085B9CE2BEC164E5EC963EEC2C40600C22C93F986A6325A682E5F15432",
+                "consensus_hash": "2484BBA8B99E531E1A3F6422362E7D3EEB99A8325119968A355F05C09EEDD40B",
+                "app_hash": "FB07EE1B0E6B7D7EF75D0DE1C37D294BF54AD4D0876C7702E1B718ACC4549A8A",
+                "last_results_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                "evidence_hash": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                "proposer_address": "A06B5B682B425AD206A35CAF246FD70DD098E506"
+            },
+            "data": {
+                "txs": [
+                    "CpIDCvMCCh0vY29zbW9zLmF1dGh6LnYxYmV0YTEuTXNnRXhlYxLRAgorb3NtbzFmbHplcXN0MHpuNzBkajd3ZzNseGEzOWN6OTY2OHlsaGhkbXRrcBKhAgoyL29zbW9zaXMucG9vbG1hbmFnZXIudjFiZXRhMS5Nc2dTd2FwRXhhY3RBbW91bnRPdXQS6gEKK29zbW8xcDc5YWthM3Y4eXhycjlzbHljdDM4djk0d2ptejhudDhnaGYwdDgSSQiMFRJEaWJjLzQ5OEEwNzUxQzc5OEEwRDlBMzg5QUEzNjkxMTIzREFEQTU3REFBNEZFMTY1RDVDNzU4OTQ1MDVCODc2QkE2RTQaCDI5OTIwNjI0ImYKV2ZhY3Rvcnkvb3NtbzEwcGs0Y3JleThmcGR5cWQ2MnJzYXUweTAyZTNyazA1NXc1dTAwNWFoNmx5N2s4NDlrNXRzZjcyeDQwL2FsbG95ZWQvYWxsRE9HRRILMjE5MDAwMDAwMDASGk0wMC1TMi1VQjQ4NDU5MDYwLTI3MDAtZGVnEmoKUgpGCh8vY29zbW9zLmNyeXB0by5zZWNwMjU2azEuUHViS2V5EiMKIQLGQg4C6edKu2krRmWldrXqUQGr8iPajpbLAkwZYl1L1xIECgIIfxiRuwMSFAoOCgV1b3NtbxIFMTQ0MDIQgKYdGkDxbmwp5be4AjPGjcB3zFRzoj83mQtolVf9q/pw29Rtt0T7hQ7+tO0/TS1xktoDiYR+6zssCO30vhFLrIKQyjKx",
+                    "CpsDCvMCCh0vY29zbW9zLmF1dGh6LnYxYmV0YTEuTXNnRXhlYxLRAgorb3NtbzFmbHplcXN0MHpuNzBkajd3ZzNseGEzOWN6OTY2OHlsaGhkbXRrcBKhAgoyL29zbW9zaXMucG9vbG1hbmFnZXIudjFiZXRhMS5Nc2dTd2FwRXhhY3RBbW91bnRPdXQS6gEKK29zbW8xcDc5YWthM3Y4eXhycjlzbHljdDM4djk0d2ptejhudDhnaGYwdDgSSQiMFRJEaWJjLzQ5OEEwNzUxQzc5OEEwRDlBMzg5QUEzNjkxMTIzREFEQTU3REFBNEZFMTY1RDVDNzU4OTQ1MDVCODc2QkE2RTQaCDQ4OTQzNjUwImYKV2ZhY3Rvcnkvb3NtbzEwcGs0Y3JleThmcGR5cWQ2MnJzYXUweTAyZTNyazA1NXc1dTAwNWFoNmx5N2s4NDlrNXRzZjcyeDQwL2FsbG95ZWQvYWxsRE9HRRILMzU0MDAwMDAwMDASI0IwMC1TMS1VNDg0NTkwNjAtMjcwMC0zNTQwMDAwMDAtZGVnEmoKUgpGCh8vY29zbW9zLmNyeXB0by5zZWNwMjU2azEuUHViS2V5EiMKIQLGQg4C6edKu2krRmWldrXqUQGr8iPajpbLAkwZYl1L1xIECgIIfxiSuwMSFAoOCgV1b3NtbxIFMTQ0MDEQgKYdGkAh82F7fFy6IrjgN/Kib3MsIbkbPWL3N6FxCZm6XOypTC14hmiiuU/exOk53eww+h1Yxhplq/mZk6gtJjzDGyB7"
+                ]
+            },
+            "evidence": {
+                "evidence": []
+            },
+            "last_commit": {
+                "height": "52644216",
+                "round": 0,
+                "block_id": {
+                    "hash": "9388313BDDF2D639B4778F7482C85D86ADA5C2DA51E496FB3A258C901E8AA875",
+                    "parts": {
+                        "total": 1,
+                        "hash": "F515825576D9FA469AB060C91BD699EF56501F1E6434E582B46DD84A2DD0B192"
+                    }
+                },
+                "signatures": [
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "CB5A63B91E8F4EE8DB935942CBE25724636479E0",
+                        "timestamp": "2026-01-11T20:56:23.868620002Z",
+                        "signature": "kDO5BNH5UFXUbwN3ENovRqhJl93yPzV0M3OeY/IsG9lJ1PF6R0wMdFkY5GezcXL9hAa4om+6nPSIdS8GicfhBQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "66B69666EBF776E7EBCBE197ABA466A712E27076",
+                        "timestamp": "2026-01-11T20:56:22.983280339Z",
+                        "signature": "2akKMfUjrrGj5nIMaefZ+2kCWM0FSGtcbWE9FKF3frDKEV3IWgJ3aUnmiq1yfMsEy31WCeQGzMovBJ4uUHKeCg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "C71EF3C044998473B4CECCAE99771976F198D4A5",
+                        "timestamp": "2026-01-11T20:56:23.845877705Z",
+                        "signature": "94FGsUEzJNBATcvKXlbjbGJb5sUnDvHJo4JGx8dgzFj39cfOgXRxqPcRj9kzLJsqMnEZBoTYnZYEj3sabwIeBQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "C8969171F9B5A3354C712A20F007CDE0648C990F",
+                        "timestamp": "2026-01-11T20:56:23.868986857Z",
+                        "signature": "UaZAD6bKnvE8s/92AAKQePeLxIRCESoJq8SefqyCyIyel/JtjVRWmU0ZYOPG6aLaLMy/zWUbIVDRdkJztrtCCA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "3E88E7C54F64642A98B2E1DDD5BDBA48794F06C7",
+                        "timestamp": "2026-01-11T20:56:23.876296771Z",
+                        "signature": "wgnAXtEhZpDure+I8oq43bqH1+4A57XD3Czi2ppc+gnSlDvFODPzpF1V+5zyrJ684oP5MXjwMZ7qTP9fIlj8DQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "CDC018822747024BEAFD10A45ABECC7AC19CBAB0",
+                        "timestamp": "2026-01-11T20:56:23.865364612Z",
+                        "signature": "q3OPWPabofmYE1kffS8BVB2GIHZB/gvcr2tVpGFJnCygpySMH0uS4Ic/Zj1NGrTx6NSEI66/Y6GYsBwHAuZYDg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "17386B308EF9670CDD412FB2F3C09C5B875FB8B8",
+                        "timestamp": "2026-01-11T20:56:23.890497239Z",
+                        "signature": "I+bl1erxTrgIpzNs5DoSaMuK5D0FgycaG/WkRav2WFUt/RT6Up0RCq1+DAJIB799rdTBkUISyR3+tHWNPf5kBw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "72B1489EFB57A680577A838A5BAAEBE162A7C802",
+                        "timestamp": "2026-01-11T20:56:23.885956734Z",
+                        "signature": "UzY0CnrevJdv3RWqfUokY3e7+lreJ5or4WS9kn8VARpxhxeSozwOFCgWOfn5j7bqVAuNLTLA2+YJ6+KU68CkDQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "9CBEC8CBD4ED3AAD4BB2B0346EFC86A6C41F9160",
+                        "timestamp": "2026-01-11T20:56:23.841820358Z",
+                        "signature": "/mrfJMwsJhSyVgqo7b20JUAgwbePLbt/AaalgyEEWeP443JsmTIX2nl3vgISAMC/msslkF5aEUkRFYE5y9VHDw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "51D7D05A659208A6576190AEBBE8F07603851515",
+                        "timestamp": "2026-01-11T20:56:23.849102442Z",
+                        "signature": "2f2pW2DUuQLyhkXnR8IgKsamMKnpO/SwijWHKHoS+z7uDsSW+8kC4A3RpuMtlTnujTv9THIK5tivDfMliFszCQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "E08FBA0FE999707D1496BAAB743EAB27784DC1C5",
+                        "timestamp": "2026-01-11T20:56:23.849895522Z",
+                        "signature": "t4ENghvVcC6G4OWGDnbdPwtoSbOogUvdm3LKrUU1QYpEWpeC1K3S5AKCQ0IJTnvJWzPj+ewkIgxqggIq/RcKAg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "2022FE8CC49E48630C76160E11A880459219D244",
+                        "timestamp": "2026-01-11T20:56:23.934384611Z",
+                        "signature": "NRZ5SsSnARlAt8RYYYSYVYqnngYCMP6Vm7Hy5Ff8rgjk4XgQvn4KDz3NVi+zaErWqANeS/XkI5tr3+isJStLCg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "D24B7A32413338C2AA26FC0016D91FBE73BB5EAE",
+                        "timestamp": "2026-01-11T20:56:23.843486513Z",
+                        "signature": "mHMUuSBGY8YeA55TmFdc/hS1j35zFQczQLTbRL4P+Tu7PwM3PcRbOEcbiPGg4Maj1y7ewpn+EmNw7KpQnsEiAQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "F9A968A405FB0429410AE5165E5F2193271E678A",
+                        "timestamp": "2026-01-11T20:56:23.883324223Z",
+                        "signature": "RCRugsS+XiEAcytHuA7DGtTcT9bZtf3l50Bh3Jhuf7DL8++8JxJfxZngePIkERhqcUXTiEj1XOZ9QI5rKa2pCA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "19EC0A155A5BE755E76D0059EF730EBCA122B4F1",
+                        "timestamp": "2026-01-11T20:56:23.893288599Z",
+                        "signature": "EQWlxZdpPv+0iGl7Rk+C36DDsgxWf6SidRUJLYeWT+BE0EZnKbsk+Ah7rhIIp4LiRwX5FGxUY3XxkbBxnw5rDA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "97AFE45395B74E784C88D45E5CCA2995019FAE08",
+                        "timestamp": "2026-01-11T20:56:23.847841815Z",
+                        "signature": "3JLGcVPb0OCZVZltV8vOJvHhvRkmD8kIvnRek8wgxP36H1UNXs+lSGNzT5Kb6uH0orSVvKfTTtnosxEUIxyRCg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "39327692C258A57970EF53F0AA4D3C00F95988B8",
+                        "timestamp": "2026-01-11T20:56:23.860083821Z",
+                        "signature": "kJHkLU8rw5vJbqm5sr2urQH1ZSyVngtKbrhxIkLuBezuKxdFBi1hhHLbQL/kG8VCQn/DqCak8L3JyfvQMxtPDA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "99063B919404B6950A79A6A31E370378FE07020D",
+                        "timestamp": "2026-01-11T20:56:23.88870033Z",
+                        "signature": "fcKKe1UJ3AHraYFs7lcz1VcKObmkyMm8PmJ1YDTEvlxiRgaRwiMQ3k9CKwPzV+o1hYMxDqKd7t/7UjG6Txf0Cg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "9D0281786872D3BBE53C58FBECA118D86FA82177",
+                        "timestamp": "2026-01-11T20:56:23.89360776Z",
+                        "signature": "uHoYKbJ5ZE0i4bA9UYZbDBIcbNw8HmRQu7XXKymbe40bGi6gmY890fZ3JSQRI0TFGFGydjWialaRxEqGCEGkDg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "40CC723314B6EBB93B49FBD9D330EEC8B4641CAB",
+                        "timestamp": "2026-01-11T20:56:23.877855221Z",
+                        "signature": "4gcgvWmeck7+B6oOFvuDgKrXYwtquJkTNdjrVIwxkDXDWrY23tAacHhJ6spvOTGE3sQWEhlPNlv5TfUoLFkQCQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "5F999A4BE254869925A7F2FEA04D7B3B836CFF0B",
+                        "timestamp": "2026-01-11T20:56:23.860161049Z",
+                        "signature": "2e6Xl4prT/C6TBfgiwIt5x8az8P5FlDD8qHfzCO7zyFPhNW0tF93pL+1LbSlO+ZJzsWzFioh6r/DqEqv/R5JBA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "95B002DE67707313D123D06492F1A7A58478E546",
+                        "timestamp": "2026-01-11T20:56:23.876065837Z",
+                        "signature": "QMODTZO89KfBaRKLHldHeTTHYKkL9l0dazNvY1X1mNf130Iu5bxEcieL9ozi5DOMsLcO/zL2GP0GqPQbRnGNCw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "7341E970B9B3EFF82B2060D3469FC50D7AF04146",
+                        "timestamp": "2026-01-11T20:56:23.910435522Z",
+                        "signature": "zMfy7+bLBg/Itov3wUKYDBI6rTh8SBGRYvcHlamqTWsQJo4syldMBxywWyxq6cxvLFhPHfyaaWtZ2603jHOpDg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "A06B5B682B425AD206A35CAF246FD70DD098E506",
+                        "timestamp": "2026-01-11T20:56:23.851356577Z",
+                        "signature": "kVWdGaqoEPFLyeQP7uI7xYB1xhSYLkXSU4grH/TgoHkQEIk21B93qMTXE/OG3vQci2ZwuziyjMibF8qcg12oBQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "26F7777BD52918AE71801022B0E2DEED97DDD504",
+                        "timestamp": "2026-01-11T20:56:23.917492888Z",
+                        "signature": "uRIbIC3DzYH1gdgYBEJwhs1XRT/VaqgwkfBizzh+7UqKYvBTCP5JOnWhpgB6dgdSwAEuXKBsIhQBxFsv1sBhDA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "46DEA137CFB10BC419B2577AA9A58718680E18BA",
+                        "timestamp": "2026-01-11T20:56:23.856020201Z",
+                        "signature": "O3NIrW2w9CMm1l0f6I12CDJ46vimk4mjxpXSEwDip1f6zxa/L7+cBKsu7a27FcKSPr8nRl79pS1BOsMvefj5Ag=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "7EDB006522610C58283E30644A14F27BCC0D32ED",
+                        "timestamp": "2026-01-11T20:56:23.89950024Z",
+                        "signature": "yFPun2ZRIKmLlCgO2+P7SlFaSJpOx7LTcArGdh6EpyK1HTeje7DdgTZQ/1N5qFAcbzXdpYxsvAB4wrEpdgItDQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "1B002B6EBEB8653C721301B1B56472B1B4DE7247",
+                        "timestamp": "2026-01-11T20:56:23.840778631Z",
+                        "signature": "w3wU31x0+pe7QqtFazCeTxRunIJk33FXDQ8LyTFSZKQHraRxWOc+u5BGJaV46FDl94Bj5b47tfj/Fum8DG+LCQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "4B56B7D3FB47183A3CED7AE24C9AA0F0DEB0BB04",
+                        "timestamp": "2026-01-11T20:56:23.866306015Z",
+                        "signature": "0DpyLoc6JRxxMyy14OGmGUCRaqRzy3J0f25kNaqhZ1WT5EDZBYacXllAPuXxgBUGoETS6uSIdyaByHgyhQHzCw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "583AE736E67DF9D72FE87B9AA7D3210D3B4B0E5A",
+                        "timestamp": "2026-01-11T20:56:23.853355503Z",
+                        "signature": "IkRdsRfZP01sPEUgTExY4C0nIl0ud+xLwAtVf0kHMbZEmufzmiRdKAWXMbn1Ke8/URoJ69jUMGju9/3sc9L/CA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "C9E615289D1D92E50292C3B0BD8358D9B2E40290",
+                        "timestamp": "2026-01-11T20:56:23.850715356Z",
+                        "signature": "m95xvm783HjKEGvhdk9TiUe9ViGFn7SH/yYTnN6f/ifZP4iL+h0GMsWJY/gOy6UxmwnDBE2xPLx2SYZsNtMmBQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "0F8C8B45D09F25CD279CFA53C01B9BA7A3FC616E",
+                        "timestamp": "2026-01-11T20:56:23.861229969Z",
+                        "signature": "+Ph97sMQA6pg0unKu2GgUCluLB72hYUPWLyg1rWvy74MMRIdHV5xHwrLGZpxlYzrRGJDtOrngAcU3gs7n8FWCg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "06F45C36FCB957E55D923A6D4E905C2D715115AD",
+                        "timestamp": "2026-01-11T20:56:23.845220558Z",
+                        "signature": "GkXFbGL3B4YLKklOwyNxnRdY0W5ixDfcA5sDXVpyAa4af8jp4SPbXY3klzDPVGVlXkPagAZy6g4VlDOXawpMBA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "16A169951A878247DBE258FDDC71638F6606D156",
+                        "timestamp": "2026-01-11T20:56:23.901482267Z",
+                        "signature": "CVY8r4BNtSvqYMuYhVRpGF9EZPSJ9n/FYKe53boSY3iJwyJtpYk+sS2fl2Ka8P9hP/BQo0dhrHLHicCjLyHRCg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "AB55E9D9EA6B589C3E9EF7D84458285EC28CE5E9",
+                        "timestamp": "2026-01-11T20:56:23.869438143Z",
+                        "signature": "Z3oxXJWbSDr73zl/AQ866BHJNz2byfCwSdlu7Tk7dRHjscDeLRPXK+OgHdu00p9lEw2ahFPU6BbtOZau4O/wDw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "0A70912D18E13D78CB32E6322A4E57F861E6C3C8",
+                        "timestamp": "2026-01-11T20:56:23.848138779Z",
+                        "signature": "Em3YYr/FqvXPoIZqm/yak79POMnUmM/6iXe1qusW5olJ1jn2dVlkfrUNH7mTBA++5SZUoBXvAVWvGuxG1nzLAQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "901FD122CC512EF13DE8E1A3D7953BFDDC0786D6",
+                        "timestamp": "2026-01-11T20:56:23.839500908Z",
+                        "signature": "BMGtjZ7yDk8Vl1sSsp7ZRLAQsIqw1vExsIacmG3Y4T+84IknTjvUYkPDC0yyCAh93CR2F2e2z3rhcDbwE+sNBA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "04C83AA20F7563BBCBCF6AA150EF6B0C81808DAA",
+                        "timestamp": "2026-01-11T20:56:23.892560101Z",
+                        "signature": "/cnpnFUBnU7B+AY9dXeV4qfIJTGsWZ8qBTTRw4xH1k+2CF8x1dTvWIASYO0pK2vpdx2D5prpitrPAg0AHH0DDg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "A16E480524D636B2DA2AD18483327C2E10A5E8A0",
+                        "timestamp": "2026-01-11T20:56:23.914390228Z",
+                        "signature": "DvttBq4ozvhzf7AiqiLZVxx2ih/TSdn0JjC8nIOIaH3K95sbt3X6GBiw+VcIF62Db5jaIycFyH1b/5gNUCxsAw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "943547CACB29C55797E121ACB4E586C49D9D39FD",
+                        "timestamp": "2026-01-11T20:56:23.847901139Z",
+                        "signature": "9JbCzddKEzk5w/LlIH8SYMrBlJ6sZI68wf5HeRtiEZvsU5eQzdSe4yFmvmLXoMZQ/qOsKTHAy/ROPwrGfBTTCg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "AF00BCAC55D023B0ADC1BD46054FBE0D0D2BEF17",
+                        "timestamp": "2026-01-11T20:56:23.837994217Z",
+                        "signature": "BRH/pbP8XQsT8y5JLFHO9UeA7XnN28fTqteidcnfGendpTc5AB7fJexkdldr89WCEPD1af6B3Cbh13nI5zzfBg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "2712CF68AF6982B4BD7536B94CDD0D104A0313F4",
+                        "timestamp": "2026-01-11T20:56:23.867690201Z",
+                        "signature": "Nv4HRM6O8BQXTZxo90L3mA9Cw4KAa4k5UkpTWaV9xRcZ/E/0w9bdo2W7MoKnSlf8Em6Esa6zvPJvajFMw7QHAg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "966FD89B1DB51535F2D898CF9B0F14DA374EFB96",
+                        "timestamp": "2026-01-11T20:56:24.017856076Z",
+                        "signature": "7kbeJqcYN/y26NN6cz5mfr+UWzP6YODfzSZdqxRlDPAmhQiv2w9QBh9mzBCAReD1IbTah3uqjvccBaAg0utfCg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "6E705424231DCEEC337EB451BC4C1D2C5FBA48C9",
+                        "timestamp": "2026-01-11T20:56:23.867960038Z",
+                        "signature": "SncY++HsTSOsC9JT3TZH0JS4uVBOLRqi40i3jTuhL8HOwdud1urJt6g4eOgGQIwYZKD6D1uVHBJFc1txmsUEAA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "7FC1DA40B2568DDBD53CFF3B76C49CE89AE28680",
+                        "timestamp": "2026-01-11T20:56:23.85052647Z",
+                        "signature": "hraKHru2N4BOE1QCAAsBzfyzxCaCJ9ykYwvL1HrnwneTLemkrGEH1yU/vrxcg5Bk9Iyk1eo4K3Nx+mPIRPqSAw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "6239A498C22DF3EC3FB0CA2F96D15535F6F3387A",
+                        "timestamp": "2026-01-11T20:56:23.905379876Z",
+                        "signature": "IF5Xfhx7k4128b9GUUzLvEbcITrj3/2WHVFSzCnG3lW64zib8s8p46pI1vMPgbZBv0R4UMoEjJbZgAIr0ypTCg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "F3F55DA24BB47DA60B0FB71EC1A9C9274BCEEDB2",
+                        "timestamp": "2026-01-11T20:56:31.941957947Z",
+                        "signature": "M5e0WtFO2H4oB8QHhLVD415DcSLGcOljhLn7vX3ahTfFxmGrwrucW7rdHFdUcN0z8dXsHm3iaCMyls+d4JEVDA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "7D53D76F2DB86BE30A9B26CADEA69078531AB9BB",
+                        "timestamp": "2026-01-11T20:56:23.861289074Z",
+                        "signature": "NGum3j1gbPcDm6709nbYGakrkfS0+pYA2Z3+CSNst4eMD+SsHfSWF0caW7GnsuHahvhWtN58VUMYIds8iM8uDw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "D8A6C54C54A236D4843BA566520BA03F60F09E35",
+                        "timestamp": "2026-01-11T20:56:23.853652684Z",
+                        "signature": "dz+ocgfrHKVf2tTELKqzEbGvRLimLtUe2r6Fv5VRRN/ZIZIKaBOPEJXzX490yIw+y1ulf+sh6S/pQwK/AQ05BQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "9F8EC2EF581CE25630C819F19B5484039E748D1A",
+                        "timestamp": "2026-01-11T20:56:23.862936077Z",
+                        "signature": "8qc+prAwqVRWBhsd0hw50WAoMKE8hb91ekhs1Vp/1D/thICoxRXfq4F6aQ+nLoRIlb0Xoo1WW/fwCJUoxYkYDg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "0CEB917DE4DF1C4B4F8EDFC4ACE6FD6D39F1E61E",
+                        "timestamp": "2026-01-11T20:56:23.987797567Z",
+                        "signature": "oV24sRKPy5VIkUrzEFPirs6wdJ2TZ8RZ3RNAB7qiz2REugDTnyQDGie71YNYBsWpCX/kfxBIkybfRx/mLz+KDQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "4146FD7A1AB8B861B7018978BCD13D2D1FA63EBE",
+                        "timestamp": "2026-01-11T20:56:23.869140513Z",
+                        "signature": "a5MUFSqZQG35UbJqSnZTseYs+CDGStjIrRs0Ape+54rDVSo7obu94dchna7mSXm1V5rkqUlNwpdWWgy5o6oxDQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "768A82700E3046E6DAF849664579E649597CC1B4",
+                        "timestamp": "2026-01-11T20:56:23.850255966Z",
+                        "signature": "cFSSgjDzm1RhWa1WqU9/3jVo0GgvQodVC9MnZINR44NhNuYoy57/ouZjLaqxJ9v5puEfAmqYphaeih5KuKweCw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "99938495407C09B343562AAEC3AB551A5C246232",
+                        "timestamp": "2026-01-11T20:56:23.858381776Z",
+                        "signature": "mUM/jqN4qZD5Nn2OSJ9UvmUI6uFZLaDJPIWle3LHhSzy/GsQAF/sSKxS5zoS7egJfrR/PfChWGC+Xit7iNpDCA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "5E809E91EAB69D385784D191140E9C8CF6DD1037",
+                        "timestamp": "2026-01-11T20:56:23.917845349Z",
+                        "signature": "HKF5pwiQq/ZVgLst0y7hGLdmUuqugz8C3WE/mAmAW7va/mWxreAMBWlR3834xfEfroEUi6y60u6LGo6EOb/iDQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "899A1AE389C846D37B3804342A1BE87123C25E29",
+                        "timestamp": "2026-01-11T20:56:23.922604867Z",
+                        "signature": "neeT5XXWrLtH2VgguSRKH/N2w0stlpPVtV/wt5GuzuT9KnrqeufW4WTGKirjqW7B5elk+fnJk6ZODGsM3eWXAw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "A9C4E0E2AF00183DA11434ED413219905E9A868D",
+                        "timestamp": "2026-01-11T20:56:23.845291299Z",
+                        "signature": "OIQjmpllCg70nH+0X4lrl5RbZMnlT6DO9G91gMerO76TQfNoqNjqS6o88HnnoU8+9f42OaLDZ2sl3xKp36+/Dw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "68A393C7ED496871150C0A7CAD0CAC09B8E458FB",
+                        "timestamp": "2026-01-11T20:56:23.880908925Z",
+                        "signature": "TOJeM34eOMntx4Ej51y3l7TD92ae9m2Mo891n7aJbrDnpiEC9BkOVBTSp0/+zdweD5kgH/rV59Y1jzDBzaCbDQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "05F843C91498D43DB68370EF9E4B9C4D66D14FA5",
+                        "timestamp": "2026-01-11T20:56:23.973111296Z",
+                        "signature": "emmGcu1mG6UnfIFfIIYi6S1YvZYqueUTdTPkltyhN31K+MGXBrmaLExRearjw4RR2pL7SVzG4l5EgnHpLlanAQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "4D5ED32FFAA70B269E78400BA7DA12B8D5974BE7",
+                        "timestamp": "2026-01-11T20:56:23.923792343Z",
+                        "signature": "xFxrcvg02610WovobCwSx2S3v+HoIhl1Wvw8g/OHS74tIy82Zxll2F36Pr3YNMCzDZUZXOUCacc+WRZqgpLyAQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "D4C41C1E17E9321D067BA4E3E476E766B2C2C2BD",
+                        "timestamp": "2026-01-11T20:56:23.850155032Z",
+                        "signature": "N7W92D+PbZJqVHX5hWQg1sFC0hZAEofpf00o1dHC4ih4sYLhgQlHW/DxCj4h48UYB0gJZjk6mQst8mbJHmTuCg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "76F706AE73A8251652BC72CB801E4294E2135AFB",
+                        "timestamp": "2026-01-11T20:56:23.959436435Z",
+                        "signature": "q0+OkSQL5HlwKNeieCzg/xWS7gq/swIBya3UAb4QYDzmqL5smJfDFvUqsogwfnPMTozjf0gWRhx+w9vzP/bjBA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "B15069E41B1A60FF03AE8D8F741F78C7B1144FBE",
+                        "timestamp": "2026-01-11T20:56:23.860675827Z",
+                        "signature": "vc83Ajo+LvvYDI9MnbmebzW2VMq9jroV2nKpOP+Z8wsyTxkuASC4sTwpRD9VkjXqZh/4objVOKlJCS4OTMZ1Bg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "9CC5FB13EC1448FD164DC81ED49841F4DBF0C347",
+                        "timestamp": "2026-01-11T20:56:24.150092798Z",
+                        "signature": "q0mLCIEoz6MLcF3Aqygt2Fb6EhmmquCMIf5ekHLapyUMf2/hmdwjaFdhfjyAjeVni0YvJUOiD+hn3qovMqGcBQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "8B1D5676F4C0C871A0C7864850D451D6A8AC8E3B",
+                        "timestamp": "2026-01-11T20:56:23.937659087Z",
+                        "signature": "+hGQjV172n2j4bSz80MXKMVQyxBHyWce9ropCpM9fu99G9KG3+MR1YiIGU8+SRwC5wAgcIS/rOFLgLfLVQhfAQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "9CBF2EFFD5570B3A9A41346244757CDA3E18D401",
+                        "timestamp": "2026-01-11T20:56:23.944775046Z",
+                        "signature": "YB8yW+miI0JOUC09uxH1cBPJsVN+KOkbWD2rxlgqktHtHdVXCAXULb8Y68DEBh9DYEYOq9AYlwGgwv211MyVDg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "0C438AB31C0ACFB5D301F98DB678B6C9CE217E04",
+                        "timestamp": "2026-01-11T20:56:23.87176893Z",
+                        "signature": "qbxBOOrUCaJxAeCholh+5ateWoUZgR6cnUq0ZxDZY/ogHjdLDT/Ow5j6/Iq9xqgymgr7OMzz8YD3J9qSL5eGDw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "7E11ED7DD06FAE7B0BEDB469721151F2F31CBB6A",
+                        "timestamp": "2026-01-11T20:56:23.886046302Z",
+                        "signature": "o5zjLF7XmSHuj2WM+/XKevbIWlXMkJ/W1sBpRhVQmp1khER/KsBJZEr0jtdM4l5CKecXbxk1VOEM/D4AXv+OBA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "241921D9DC8A60B1D2D1C691FEF2D6ADF55719EA",
+                        "timestamp": "2026-01-11T20:56:23.903785315Z",
+                        "signature": "VujdLePx1rcGdfGwkFxp63J95ca5xaa239Oep5y1Sdao3kQ+FUhr42V3B9gc3fLH9vd8E/rJlcgIzSWihhpeBw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "894C56D6CFC3A8E09EB6D1A2E33467C4CF77C0F5",
+                        "timestamp": "2026-01-11T20:56:23.887709289Z",
+                        "signature": "XiLfwZkAc0zuBjEGjJtD1b6MtDNn9AC3Eu+93jPoJYSfd6ISX4uGh1xZYWEX1WXUtSMjzcyviCH0/7EhO3yPBg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "E5CBA199E045E7036711D814E57E2B66C3CC0391",
+                        "timestamp": "2026-01-11T20:56:23.855506447Z",
+                        "signature": "7dV78iAqZXBLLlU5qzyn85n7Bp7SuChT3p9bfhofQwIY8qLJYxiqQaV+LE5NzvM20Xb+POmPa19cDpb/B1g1BA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "20EFE186DA91A00AC7F042CD6CB6A1E882C583C7",
+                        "timestamp": "2026-01-11T20:56:23.927427466Z",
+                        "signature": "lhRU2ejz1wi9eD1lfKw/ZCs1AYy6XTmWZ+X5KXpwtXkhQVRxnbSN8gWrjiAOP6FCGq/P+HHWQVBvWr0QypfACw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "F0C8B6ADDAF7CC4ECE57086607A9A0C7EA6275E0",
+                        "timestamp": "2026-01-11T20:56:23.854645008Z",
+                        "signature": "okqFtwxyqeaBX4mh7ZDPawD6PAOfQvkHRKZZiqwAhb22txoFEO9DmqWK/l2/FmVpnwedacp9ZI4Z/EpQHMKqBw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "4E154C9288E31436BA814DD92D17C4ED6CEFD3F1",
+                        "timestamp": "2026-01-11T20:56:23.838936832Z",
+                        "signature": "RvfHZPUft+2DkJQp+F1gMivwh6IzB1LITDRIbJ2btAsSuUlp0cT2n3fod96ApO/qmapbh2rqqmB+ln192/UbDg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "63481F6DCAAF733D2FC953A335C2200EE190862C",
+                        "timestamp": "2026-01-11T20:56:23.854366794Z",
+                        "signature": "xSQ8VO5VGdTkPEy0Ftl/rfcsTN2ahrjwQ1NVipnFRZ6I4cDdMkn5+Z62o6kKKEl5Cd1JgZmw+WLhfp/zACZ7AQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "7EF244868C304AA5B34889372E2DF874AFD635CD",
+                        "timestamp": "2026-01-11T20:58:18.969296817Z",
+                        "signature": "VMw2bon0+lXk6T+zNhN/ZXlI78kHYJrEew29fLoMJ5Oq0fjqN8KLpX66nao0iPXsSKo5zrdfxf8ZNIKvcb++Bw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "E06DADEB413829558F7C95339FFB61499C5A1BB9",
+                        "timestamp": "2026-01-11T20:56:23.841931822Z",
+                        "signature": "6ZM9uymuT6QCr1JM0Rl1jmd5VGo0GCVPY4tSEvq6IoXo+ObNZoyAw9tI+auvAxan6pTbpD9DT/WQ8sAk7dmFDw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "41B543E91479A95CD5CA9F109C26DFAC149126FA",
+                        "timestamp": "2026-01-11T20:56:23.857654917Z",
+                        "signature": "bFXVkZ0jQ4pAvVV8mTuz8PwlNPGsHEXZYV/oxUlluk17yDQ6xb34aRB0xFfdLQY4Ij02ojSog50aUjZ9RlXoCw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "E242DB2CB929D6F44A1A2FE485CC7D3F620FFAEB",
+                        "timestamp": "2026-01-11T20:56:23.878041464Z",
+                        "signature": "64aTWcKh6plCVS8VNeE/vZjpT0fi8SXwSgSDiRMT7+rl540WJecROHIed5pXkiLshLu9fFxIK+Q9Bq/pdJquAw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "40C48839CD487D8A13D65955B7FC6C4F560D8F72",
+                        "timestamp": "2026-01-11T20:56:23.913488297Z",
+                        "signature": "xp6cG0ocsFO39k5UpRumSKwc4uiZhs1kskfj9VnqTzcM1rSr1myP8uLGm03Tl1mqPM+aLbU3tQjA5vMisY2BDA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "BD4F80F0C1A67B4950772662F6EBCAD58A258933",
+                        "timestamp": "2026-01-11T20:56:23.89836508Z",
+                        "signature": "8OHNwmJEOzO1PrxOMTZCyDw6j7doCFvCrkvaQbYYscjD9tyn53Thj6N5wBZo2MmwuBBDcdbOgupzSi7Q7TAnDw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "DA4AF19A378C09B54C26C3467CB0ADF889292954",
+                        "timestamp": "2026-01-11T20:56:23.868987043Z",
+                        "signature": "gszocwQ3kblIFaYrd8wUF7MdrU30S6C8hHWiZc65UV+pCzmyd5+44rpGCKPw4yC+f7pI5lSNo3EeV/cxULd8BQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "3FF719F1664BEE93D482B480677C03A47EC0B643",
+                        "timestamp": "2026-01-11T20:56:23.872117395Z",
+                        "signature": "j4/wgyjBn8S22rlEBEfFuIktU/8HTSIIleNz59cZeCnLcURvd8+w1Rloqr7Pk+2e5aF+2eDU/ATvQyIUoanKBg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "D82343FCD5A74969C0B48457D70E8D55D8F6B801",
+                        "timestamp": "2026-01-11T20:56:23.874031541Z",
+                        "signature": "8moFva8W8gRlsgAuswsPy3wWaw/8DCoWWdXRFKSqxKzZxfta9LfJ9oqGcWoIqJc8MgYWWTCptFPd+3/P6yMOBg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "F233E036248A36FC73C154FFA79261BCBDC4BB76",
+                        "timestamp": "2026-01-11T20:56:23.92650183Z",
+                        "signature": "XD0R8XmdNDc1QJMupPfK4M4i3oUeWkHFAWqtQ4CIFUqRsGkPCunKBvXoDbJ9kLb8tgH1kOQOFDx6XpC7ZewoBw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "7C5AA87E5203C66EA35C64262F576EDD29BAD980",
+                        "timestamp": "2026-01-11T20:56:23.857553333Z",
+                        "signature": "IRL9OUGZuNCmv/af6MoMd96pz+t0UQlC2gNcogiKYrQmvM0CpQ7Mc8ghfgiAWdBqhMoUqbdjkfeK3nVnxxn1DA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "48207234BAC2246B990B432A1F1DE0A37771E32A",
+                        "timestamp": "2026-01-11T20:56:23.884020602Z",
+                        "signature": "9P7oSKNXcjGs588yYMcqxTKWO+HvEcn40osTigzTUSjTitil89bc69M32YUWn4s/Z1sPsHp0ZvqPKheH7kSACQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "3519556AE84C5DCBCF6FDAF05FB644E40FF93C37",
+                        "timestamp": "2026-01-11T20:56:23.897830612Z",
+                        "signature": "0YLzlw2uhqKZ9q+kqMmrt59oZU921k76m4on+KV8VHOb9YdU7/csPX1XULPTkavIh9CsEqjuzhKot2SfXm3JDw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "3EF4FFA804D8CC4DDDAD61957BF955D4545C9531",
+                        "timestamp": "2026-01-11T20:56:23.852629708Z",
+                        "signature": "jVCnkGnrk/VdJ0QIcN5HqUQmtjzDd+IvUWdGYKqtWXFbAIERuSpN4WGwzRofqOT2OgAFJKWFz6ToyzhfUj2xCQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "96DA375D8A293F8F6580DA36EA2376CD89AB20C4",
+                        "timestamp": "2026-01-11T20:56:23.858775558Z",
+                        "signature": "ZXuORLmPkuh6ALzGWUWhxndaHcq9uOouodTGbNiw2N0ySb+vEvs1+T8D1CTJs5c+nFsxPjZNCt6FrF+XhgiADg=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "E80D1F5519A5B3C9D290D3EA314FA05564535C1A",
+                        "timestamp": "2026-01-11T20:56:23.87999095Z",
+                        "signature": "xJP3pPudYVxr+GGv4McL/gROyYFIzZ6AVHSwIk1cLOqo/fLdHmmbtYPpeXrgYY0ejlIZGTKatFHQiuDj4MPUDw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "45C1D64574BFE0857AD0D826EEDF325B42EDE262",
+                        "timestamp": "2026-01-11T20:56:23.88917377Z",
+                        "signature": "7CEhEfe5961NMi4NUynO6d7ctzL96Ee4OgzuHn1cBohqmTfaxJeu0cw5EwdEhhpa2w9DID5Wrmrmy2IpX00/AA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "0614088C41E6A85FB5BF344552A5120E5A0139FC",
+                        "timestamp": "2026-01-11T20:56:23.870664852Z",
+                        "signature": "1AOKdsJfJQg46tZAGHGka/AsLyOv8rH+a8r/A2bLAjEjLflnG1GNpijD0eDGccaZfutrsyeHu/ZA78YKwDS+DQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "9E0B53A71D5AB8960164129B85167B49222C2565",
+                        "timestamp": "2026-01-11T20:56:23.850748263Z",
+                        "signature": "mTrcVXp4RBaZRb+uViSXKAyqC/ehMoEfI2RxkhOKTAVTmWuHTIoVpx1iaMoBa3aY3HGGPBJsPN+Apt1V9GOCCQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "A99ABCE823DF44B72337725AADFF41F0FAAB4DFF",
+                        "timestamp": "2026-01-11T20:56:23.900264001Z",
+                        "signature": "ggrVFfVT+AXllN0qevsmTfywqJ6DQ1hf1i9m7ipj1lnmxoSiGCshxHBThRHLDmnmxQXCBkGK4zs8H4eAyaMJDA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "5D564F844D411694B131B1C4A4FD3B389494F48F",
+                        "timestamp": "2026-01-11T20:56:23.860297091Z",
+                        "signature": "2o1C2Uljxl4bKqZExCEP5ElKBiekQ2bDoXJ6sVVAtmSSLSb9cEA7chJyxW6hUs7lKLK/6CZ6wy46j49HM1nMAw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "424F262876CCB27BEBBCCA5F3BEA8049F7FA8965",
+                        "timestamp": "2026-01-11T20:56:23.88794534Z",
+                        "signature": "H846KlO/kvH0ayqoMFz/Bdc96VGoBmjR2taUHSleh7WqPmBc7Ul2h/lTbTK4bZZNxX8fdgNE38w93woGer88CQ=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "4AFEF3786551B40794DE5E3F6A306CE151CF9BA0",
+                        "timestamp": "2026-01-11T20:56:23.865169452Z",
+                        "signature": "S9YD1eZGBEReCYYcnxnIzUyAgcLpWLg+dQUQwT9qL/VntZNNJ2Yii3nlYc4rJkONE98ufVHfMQmuEA1exV3IBA=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "F4147C8ADC60B4E291393D3A32A657B1039C32B8",
+                        "timestamp": "2026-01-11T20:56:23.887073365Z",
+                        "signature": "67AfkBvYLaPQ2uuLHF7rHxV6NwuBfO+VJBTJ49S93sq83RWw/vDs6JGNawqX0bTNLUirVh28wZn2b/EBKtRgBw=="
+                    },
+                    {
+                        "block_id_flag": 2,
+                        "validator_address": "B6B455A9F85724DC79C789D3344AFDFC603001B2",
+                        "timestamp": "2026-01-11T20:56:23.851440314Z",
+                        "signature": "7evgua8E+QDf1vPPFsns+Zkh7C43pRACiSy9UK/WPgnIbrJeLMVEu5O4h/FOIrKtbVTUjeO8DlVXxsFv7od6Aw=="
+                    }
+                ]
+            }
+        }
+    }
+}
