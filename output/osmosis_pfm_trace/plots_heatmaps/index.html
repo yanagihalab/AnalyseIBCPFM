@@ -1,0 +1,72 @@
+<!doctype html><html lang='ja'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>PFM Heatmaps Index</title>
+
+<style>
+body{font-family:system-ui;margin:0;background:#0b0f14;color:#e6edf3}
+header{padding:14px 18px;border-bottom:1px solid #223044}
+h1{margin:0 0 6px 0;font-size:18px}
+p{margin:0;color:#9fb0c0;font-size:13px;line-height:1.4}
+main{padding:14px 18px;max-width:1400px;margin:0 auto}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input{padding:10px;border-radius:10px;border:1px solid #223044;background:#0f1520;color:#e6edf3;min-width:260px}
+.grid{display:grid;grid-template-columns: 220px 1fr 1fr; gap:10px; align-items:start}
+.card{border:1px solid #223044;border-radius:12px;padding:10px;background:#121926}
+.label{font-family:ui-monospace,monospace;color:#9fb0c0;font-size:12px;margin-bottom:8px}
+.key{font-family:ui-monospace,monospace;font-size:13px;word-break:break-word}
+img{max-width:100%;border-radius:10px;border:1px solid #223044;background:#0f1520}
+.small{font-size:12px;color:#9fb0c0}
+a{color:#66d9ef}
+</style>
+
+</head><body>
+<header><h1>PFM Heatmaps Index（forward_channel別）</h1>
+<p>左から: forward_channel / 件数ヒートマップ / p99遅延ヒートマップ。検索で channel を絞れます。</p>
+<p class='small'>entries: 82 / dir: /home/admin-y/Music/sus_bc_ex/EX1/EX_analyse_BC/Analyse_COSMOS/output/osmosis_pfm_trace/plots_heatmaps</p>
+</header><main>
+<div class='controls'>
+<input id='q' placeholder='filter: channel-132 / 1421 / ...' />
+<span class='small' id='stat'></span>
+</div>
+<div class='grid' id='grid'></div>
+<script>
+const entries = [["channel-0", "count_heatmap_channel-0.png", "delay_p99_heatmap_channel-0.png"], ["channel-1", "count_heatmap_channel-1.png", "delay_p99_heatmap_channel-1.png"], ["channel-101", "count_heatmap_channel-101.png", "delay_p99_heatmap_channel-101.png"], ["channel-105", "count_heatmap_channel-105.png", "delay_p99_heatmap_channel-105.png"], ["channel-11", "count_heatmap_channel-11.png", "delay_p99_heatmap_channel-11.png"], ["channel-113", "count_heatmap_channel-113.png", "delay_p99_heatmap_channel-113.png"], ["channel-117", "count_heatmap_channel-117.png", "delay_p99_heatmap_channel-117.png"], ["channel-119", "count_heatmap_channel-119.png", "delay_p99_heatmap_channel-119.png"], ["channel-12", "count_heatmap_channel-12.png", "delay_p99_heatmap_channel-12.png"], ["channel-123", "count_heatmap_channel-123.png", "delay_p99_heatmap_channel-123.png"], ["channel-1252", "count_heatmap_channel-1252.png", "delay_p99_heatmap_channel-1252.png"], ["channel-129", "count_heatmap_channel-129.png", "delay_p99_heatmap_channel-129.png"], ["channel-13", "count_heatmap_channel-13.png", "delay_p99_heatmap_channel-13.png"], ["channel-132", "count_heatmap_channel-132.png", "delay_p99_heatmap_channel-132.png"], ["channel-134", "count_heatmap_channel-134.png", "delay_p99_heatmap_channel-134.png"], ["channel-1341", "count_heatmap_channel-1341.png", "delay_p99_heatmap_channel-1341.png"], ["channel-138", "count_heatmap_channel-138.png", "delay_p99_heatmap_channel-138.png"], ["channel-14", "count_heatmap_channel-14.png", "delay_p99_heatmap_channel-14.png"], ["channel-1421", "count_heatmap_channel-1421.png", "delay_p99_heatmap_channel-1421.png"], ["channel-144", "count_heatmap_channel-144.png", "delay_p99_heatmap_channel-144.png"], ["channel-149", "count_heatmap_channel-149.png", "delay_p99_heatmap_channel-149.png"], ["channel-150", "count_heatmap_channel-150.png", "delay_p99_heatmap_channel-150.png"], ["channel-1551", "count_heatmap_channel-1551.png", "delay_p99_heatmap_channel-1551.png"], ["channel-1555", "count_heatmap_channel-1555.png", "delay_p99_heatmap_channel-1555.png"], ["channel-1560", "count_heatmap_channel-1560.png", "delay_p99_heatmap_channel-1560.png"], ["channel-159", "count_heatmap_channel-159.png", "delay_p99_heatmap_channel-159.png"], ["channel-16", "count_heatmap_channel-16.png", "delay_p99_heatmap_channel-16.png"], ["channel-168", "count_heatmap_channel-168.png", "delay_p99_heatmap_channel-168.png"], ["channel-17", "count_heatmap_channel-17.png", "delay_p99_heatmap_channel-17.png"], ["channel-175", "count_heatmap_channel-175.png", "delay_p99_heatmap_channel-175.png"], ["channel-18", "count_heatmap_channel-18.png", "delay_p99_heatmap_channel-18.png"], ["channel-19", "count_heatmap_channel-19.png", "delay_p99_heatmap_channel-19.png"], ["channel-190", "count_heatmap_channel-190.png", "delay_p99_heatmap_channel-190.png"], ["channel-191", "count_heatmap_channel-191.png", "delay_p99_heatmap_channel-191.png"], ["channel-197", "count_heatmap_channel-197.png", "delay_p99_heatmap_channel-197.png"], ["channel-2", "count_heatmap_channel-2.png", "delay_p99_heatmap_channel-2.png"], ["channel-20", "count_heatmap_channel-20.png", "delay_p99_heatmap_channel-20.png"], ["channel-207", "count_heatmap_channel-207.png", "delay_p99_heatmap_channel-207.png"], ["channel-21", "count_heatmap_channel-21.png", "delay_p99_heatmap_channel-21.png"], ["channel-220", "count_heatmap_channel-220.png", "delay_p99_heatmap_channel-220.png"], ["channel-235", "count_heatmap_channel-235.png", "delay_p99_heatmap_channel-235.png"], ["channel-24", "count_heatmap_channel-24.png", "delay_p99_heatmap_channel-24.png"], ["channel-25", "count_heatmap_channel-25.png", "delay_p99_heatmap_channel-25.png"], ["channel-27", "count_heatmap_channel-27.png", "delay_p99_heatmap_channel-27.png"], ["channel-277", "count_heatmap_channel-277.png", "delay_p99_heatmap_channel-277.png"], ["channel-284", "count_heatmap_channel-284.png", "delay_p99_heatmap_channel-284.png"], ["channel-288", "count_heatmap_channel-288.png", "delay_p99_heatmap_channel-288.png"], ["channel-29", "count_heatmap_channel-29.png", "delay_p99_heatmap_channel-29.png"], ["channel-30", "count_heatmap_channel-30.png", "delay_p99_heatmap_channel-30.png"], ["channel-301", "count_heatmap_channel-301.png", "delay_p99_heatmap_channel-301.png"], ["channel-31", "count_heatmap_channel-31.png", "delay_p99_heatmap_channel-31.png"], ["channel-33", "count_heatmap_channel-33.png", "delay_p99_heatmap_channel-33.png"], ["channel-339", "count_heatmap_channel-339.png", "delay_p99_heatmap_channel-339.png"], ["channel-358", "count_heatmap_channel-358.png", "delay_p99_heatmap_channel-358.png"], ["channel-36", "count_heatmap_channel-36.png", "delay_p99_heatmap_channel-36.png"], ["channel-39", "count_heatmap_channel-39.png", "delay_p99_heatmap_channel-39.png"], ["channel-4", "count_heatmap_channel-4.png", "delay_p99_heatmap_channel-4.png"], ["channel-40", "count_heatmap_channel-40.png", "delay_p99_heatmap_channel-40.png"], ["channel-45", "count_heatmap_channel-45.png", "delay_p99_heatmap_channel-45.png"], ["channel-49", "count_heatmap_channel-49.png", "delay_p99_heatmap_channel-49.png"], ["channel-5", "count_heatmap_channel-5.png", "delay_p99_heatmap_channel-5.png"], ["channel-51", "count_heatmap_channel-51.png", "delay_p99_heatmap_channel-51.png"], ["channel-52", "count_heatmap_channel-52.png", "delay_p99_heatmap_channel-52.png"], ["channel-569", "count_heatmap_channel-569.png", "delay_p99_heatmap_channel-569.png"], ["channel-592", "count_heatmap_channel-592.png", "delay_p99_heatmap_channel-592.png"], ["channel-6", "count_heatmap_channel-6.png", "delay_p99_heatmap_channel-6.png"], ["channel-60", "count_heatmap_channel-60.png", "delay_p99_heatmap_channel-60.png"], ["channel-62", "count_heatmap_channel-62.png", "delay_p99_heatmap_channel-62.png"], ["channel-623", "count_heatmap_channel-623.png", "delay_p99_heatmap_channel-623.png"], ["channel-660", "count_heatmap_channel-660.png", "delay_p99_heatmap_channel-660.png"], ["channel-7", "count_heatmap_channel-7.png", "delay_p99_heatmap_channel-7.png"], ["channel-730", "count_heatmap_channel-730.png", "delay_p99_heatmap_channel-730.png"], ["channel-79", "count_heatmap_channel-79.png", "delay_p99_heatmap_channel-79.png"], ["channel-794", "count_heatmap_channel-794.png", "delay_p99_heatmap_channel-794.png"], ["channel-8", "count_heatmap_channel-8.png", "delay_p99_heatmap_channel-8.png"], ["channel-82", "count_heatmap_channel-82.png", "delay_p99_heatmap_channel-82.png"], ["channel-859", "count_heatmap_channel-859.png", "delay_p99_heatmap_channel-859.png"], ["channel-86", "count_heatmap_channel-86.png", "delay_p99_heatmap_channel-86.png"], ["channel-88", "count_heatmap_channel-88.png", "delay_p99_heatmap_channel-88.png"], ["channel-89", "count_heatmap_channel-89.png", "delay_p99_heatmap_channel-89.png"], ["channel-9", "count_heatmap_channel-9.png", "delay_p99_heatmap_channel-9.png"], ["channel-95", "count_heatmap_channel-95.png", "delay_p99_heatmap_channel-95.png"]];
+
+const grid = document.getElementById("grid");
+const q = document.getElementById("q");
+const stat = document.getElementById("stat");
+
+function esc(s){
+  return (s ?? "").toString()
+    .replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;").replaceAll("'","&#39;");
+}
+
+function render(){
+  const term = q.value.trim().toLowerCase();
+  const filtered = entries.filter(e => (e[0] || "").toLowerCase().includes(term));
+  stat.textContent = `shown: ${filtered.length} / ${entries.length}`;
+
+  grid.innerHTML = filtered.map(([key, countImg, p99Img]) => `
+    <div class="card">
+      <div class="label">forward_channel</div>
+      <div class="key">${esc(key)}</div>
+    </div>
+
+    <div class="card">
+      <div class="label">count</div>
+      ${countImg ? `<a href="${esc(countImg)}" target="_blank"><img src="${esc(countImg)}"></a>` : `<div class="small">(missing)</div>`}
+    </div>
+
+    <div class="card">
+      <div class="label">delay p99 (seconds)</div>
+      ${p99Img ? `<a href="${esc(p99Img)}" target="_blank"><img src="${esc(p99Img)}"></a>` : `<div class="small">(missing)</div>`}
+    </div>
+  `).join("");
+}
+
+q.addEventListener("input", render);
+render();
+</script>
+
+</main></body></html>

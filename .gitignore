@@ -8,14 +8,18 @@ venv/
 .DS_Store
 *.swp
 
-# Data / outputs (large)
+# Big raw data (JSON blocks, etc.)
 BC/
-output/
-csv_hists/
-plots_heatmaps/
-*.png
-*.csv
-*.log
+**/*.json
+**/*.json.gz
+
+# Outputs: keep CSV, ignore images/logs
+**/*.pdf
+**/*.log
+
+# If you have lots of derived artifacts you don't want
+# (uncomment as needed)
+# **/*.html
 
 # Secrets / local config
 .env

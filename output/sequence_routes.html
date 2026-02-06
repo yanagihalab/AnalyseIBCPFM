@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PFM Sequence Routes Viewer</title>
+  <style>
+    :root{
+      --bg:#0b0f14; --panel:#121926; --panel2:#0f1520;
+      --text:#e6edf3; --muted:#9fb0c0; --border:#223044;
+      --warn:#f2cc60;
+    }
+    *{ box-sizing:border-box; }
+    body{ margin:0; font-family:ui-sans-serif,system-ui; background:var(--bg); color:var(--text); }
+    header{ padding:16px 20px; border-bottom:1px solid var(--border); }
+    h1{ margin:0 0 6px 0; font-size:18px; font-weight:650; }
+    .sub{ margin:0; color:var(--muted); font-size:13px; line-height:1.4; }
+    main{ padding:16px 20px 40px; max-width:1100px; margin:0 auto; }
+    .panel{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px; }
+    .row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .controls{ display:grid; grid-template-columns:1.2fr .9fr .9fr; gap:10px; align-items:end; margin-top:12px; }
+    .field label{ display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
+    .field input[type="text"], .field select{
+      width:100%; padding:10px; border-radius:10px; border:1px solid var(--border);
+      background:var(--panel2); color:var(--text); outline:none;
+    }
+    .field input[type="file"]{
+      width:100%; padding:8px; border-radius:10px; border:1px dashed var(--border);
+      background:var(--panel2); color:var(--muted);
+    }
+    .btnbar{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    button{
+      padding:10px 12px; border-radius:10px; border:1px solid var(--border);
+      background:#152033; color:var(--text); cursor:pointer; font-weight:600; font-size:13px;
+    }
+    button:hover{ border-color:#2a3a55; }
+    button:disabled{ opacity:.6; cursor:not-allowed; }
+    .stats{ display:flex; gap:16px; flex-wrap:wrap; color:var(--muted); font-size:13px; margin-top:12px; }
+    .stat b{ color:var(--text); }
+    .list{ border-top:1px solid var(--border); margin-top:12px; padding-top:10px; }
+    .item{
+      padding:10px; border:1px solid var(--border); border-radius:10px;
+      background:rgba(255,255,255,0.02); margin-bottom:8px;
+      line-height:1.35; white-space:pre-wrap; word-break:break-word;
+    }
+    .mono{ font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace; }
+    .pill{ display:inline-block; padding:2px 8px; border-radius:999px; border:1px solid var(--border); color:var(--muted); font-size:12px; margin-left:8px; }
+    .hint{ color:var(--muted); font-size:12px; margin-top:6px; line-height:1.4; }
+    .warnbox{
+      border-left:4px solid var(--warn);
+      padding:10px 12px; background:rgba(242,204,96,0.08);
+      border-radius:10px; color:var(--text); font-size:13px; margin-top:10px; display:none;
+      white-space:pre-wrap;
+    }
+    .warnbox.show{ display:block; }
+
+    /* icons row */
+    .iconsRow{
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .hop{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 8px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      background:rgba(255,255,255,0.02);
+    }
+    .hopLabel{ color:var(--text); }
+    .arrow{ color:var(--muted); font-weight:700; }
+    .chainIcon{
+      width:18px;
+      height:18px;
+      object-fit:contain;
+      display:inline-block;
+      vertical-align:middle;
+      border-radius:4px;
+    }
+
+    /* details */
+    details.detailBox{
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px solid var(--border);
+    }
+    details.detailBox > summary{
+      cursor:pointer;
+      color: var(--muted);
+      font-size: 13px;
+      user-select:none;
+      list-style: none;
+      outline: none;
+    }
+    details.detailBox > summary::-webkit-details-marker{ display:none; }
+    .detailGrid{
+      margin-top:10px;
+      display:grid;
+      grid-template-columns: 220px 1fr;
+      gap:8px 12px;
+      align-items:start;
+    }
+    .k{ color: var(--muted); font-size:12px; }
+    .v{ color: var(--text); font-size:13px; }
+    pre.memo{
+      margin: 8px 0 0 0;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel2);
+      overflow:auto;
+      white-space: pre;
+      line-height: 1.35;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>PFM Sequence Routes Viewer</h1>
+  <p class="sub">CSVを自動で読み込み、sequence番号順に表示します。各行の詳細欄にPFM memoを併記します（復元 or memo_json列）。</p>
+  <p class="sub">デフォルトCSV: <span class="mono">./celestia_pfm_trace/pfm_sequence_routes_named.csv</span>。CosmosはURLで切替: <span class="mono">?csv=./cosmos_pfm_trace/pfm_sequence_routes_named.csv</span></p>
+</header>
+
+<main>
+  <div class="panel">
+    <div class="row">
+      <div class="field">
+        <label>CSVファイル（自動読み込み失敗時のフォールバック）</label>
+        <input id="file" type="file" accept=".csv,text/csv" />
+        <div class="hint">必要カラム: <span class="mono">packet_sequence</span>, <span class="mono">route_key</span>。任意: <span class="mono">memo_json</span>, <span class="mono">forward_channel</span>, <span class="mono">forward_receiver</span>, <span class="mono">forward_port</span></div>
+      </div>
+      <div class="field">
+        <label>表示形式</label>
+        <select id="format">
+          <option value="jp">sequence番号: &lt;seq&gt; : &lt;route_key&gt;</option>
+          <option value="simple">&lt;seq&gt; : &lt;route_key&gt;</option>
+          <option value="route_only">&lt;route_key&gt;（seqはpill表示）</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="field">
+        <label>フィルタ（route_key / memo / receiver / seq）</label>
+        <input id="q" type="text" placeholder="例: Osmosis / channel-6994 / Nolus / 1325 / forward" />
+      </div>
+      <div class="field">
+        <label>並び順</label>
+        <select id="order">
+          <option value="asc">sequence 昇順</option>
+          <option value="desc">sequence 降順</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>最大表示件数</label>
+        <select id="limit">
+          <option value="200">200</option>
+          <option value="500">500</option>
+          <option value="1000">1000</option>
+          <option value="5000">5000</option>
+          <option value="0">制限なし</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="btnbar">
+      <button id="render" disabled>表示</button>
+      <button id="copy" disabled>表示中の行をコピー</button>
+      <button id="download" disabled>表示中の行をTXTで保存</button>
+    </div>
+
+    <div id="warn" class="warnbox"></div>
+
+    <div class="stats">
+      <div class="stat">読み込み行数: <b id="nAll">-</b></div>
+      <div class="stat">表示行数: <b id="nShow">-</b></div>
+      <div class="stat">カラム: <b id="cols">-</b></div>
+      <div class="stat">読み込み元: <b id="src">-</b></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="list" id="list"></div>
+  </div>
+</main>
+
+<script>
+  // ===== Auto CSV (output/ 直下想定) =====
+  const DEFAULT_CSV_URL = "./celestia_pfm_trace/pfm_sequence_routes_named.csv";
+
+  // ===== Chain → slug (PNG filename) =====
+  function normChainName(name) {
+    const n = (name || "").trim();
+    const m = {
+      "Cosmos": "Cosmos Hub",
+      "CosmosHub": "Cosmos Hub",
+      "CosmosHub-4": "Cosmos Hub",
+      "Milky Way": "MilkyWay",
+    };
+    return m[n] || n;
+  }
+
+  // Cosmos Hub は icons/cosmos.png を使う
+  function chainSlug(chainName) {
+    const n = normChainName(chainName);
+    const m = {
+      "Celestia": "celestia",
+      "Osmosis": "osmosis",
+      "Stride": "stride",
+      "Neutron": "neutron",
+      "Nolus": "nolus",
+      "MilkyWay": "milkyway",
+      "Cosmos Hub": "cosmos",
+      "Unknown": "unknown",
+    };
+    return m[n] || "unknown";
+  }
+
+  function escapeHTML(s) {
+    return (s ?? "").toString()
+      .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  }
+
+  function iconImg(chainName) {
+    const slug = chainSlug(chainName);
+    const png = `./icons/${slug}.png`;
+    const unk = `./icons/unknown.png`;
+    const onerr = `this.onerror=null; this.src='${unk}';`;
+    return `<img class="chainIcon" src="${png}" alt="${escapeHTML(chainName)}" onerror="${onerr}">`;
+  }
+
+  // route_key 例: "Celestia(channel-4) -> Stride(channel-162) -> Osmosis(channel-5)"
+  function parseRouteKey(routeKey) {
+    const parts = (routeKey || "").split("->").map(s => s.trim()).filter(Boolean);
+    return parts.map(p => {
+      const m = p.match(/^(.+?)\\s*\\((.+?)\\)\\s*$/);
+      if (!m) return { chain: p, channel: "" };
+      return { chain: m[1].trim(), channel: m[2].trim() };
+    });
+  }
+
+  function renderIconsRow(routeKey) {
+    const hops = parseRouteKey(routeKey);
+    if (!hops.length) return "";
+
+    const nodes = hops.map((h, i) => {
+      const chain = normChainName(h.chain);
+      const chan = h.channel || "";
+      const node = `
+        <span class="hop mono">
+          ${iconImg(chain)}
+          <span class="hopLabel">${escapeHTML(chain)}(${escapeHTML(chan)})</span>
+        </span>
+      `;
+      const arrow = (i < hops.length - 1) ? `<span class="arrow mono">→</span>` : "";
+      return node + arrow;
+    }).join("");
+
+    return `<div class="iconsRow">${nodes}</div>`;
+  }
+
+  function tryParseJSON(s) {
+    try { return JSON.parse(s); } catch { return null; }
+  }
+
+  function buildMemoPretty(rec) {
+    // 優先: memo_json列があればそれを表示
+    if (rec.memo_json) {
+      const obj = tryParseJSON(rec.memo_json);
+      if (obj) return JSON.stringify(obj, null, 2);
+      return rec.memo_json; // parseできない場合は生
+    }
+
+    // 無ければ forward_* から復元（最低限）
+    const fwd = {};
+    if (rec.forward_receiver) fwd.receiver = rec.forward_receiver;
+    if (rec.forward_port) fwd.port = rec.forward_port;
+    if (rec.forward_channel) fwd.channel = rec.forward_channel;
+
+    // 何も無ければ空
+    const memoObj = Object.keys(fwd).length ? { forward: fwd } : {};
+    return JSON.stringify(memoObj, null, 2);
+  }
+
+  function renderDetails(rec) {
+    const memoPretty = buildMemoPretty(rec);
+
+    return `
+      <details class="detailBox">
+        <summary>詳細（PFM memo / forward / metadata）</summary>
+        <div class="detailGrid mono">
+          <div class="k">send_height</div><div class="v">${escapeHTML(rec.send_height ?? "")}</div>
+          <div class="k">send_tx_index</div><div class="v">${escapeHTML(rec.send_tx_index ?? "")}</div>
+          <div class="k">forward_channel</div><div class="v">${escapeHTML(rec.forward_channel ?? "")}</div>
+          <div class="k">forward_receiver</div><div class="v">${escapeHTML(rec.forward_receiver ?? "")}</div>
+          <div class="k">terminal_chain</div><div class="v">${escapeHTML(rec.terminal_chain ?? "")}</div>
+        </div>
+        <div class="k mono" style="margin-top:10px;">PFM memo</div>
+        <pre class="memo mono">${escapeHTML(memoPretty)}</pre>
+      </details>
+    `;
+  }
+
+  // ===== Minimal CSV parser =====
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let cur = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const next = text[i + 1];
+
+      if (inQuotes) {
+        if (ch === '"' && next === '"') { cur += '"'; i++; }
+        else if (ch === '"') inQuotes = false;
+        else cur += ch;
+        continue;
+      }
+
+      if (ch === '"') { inQuotes = true; continue; }
+      if (ch === ',') { row.push(cur); cur = ""; continue; }
+      if (ch === '\r') continue;
+      if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ""; continue; }
+      cur += ch;
+    }
+    if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+
+  function normalizeKey(s) { return (s || "").trim(); }
+  function toNumOrNaN(s) {
+    const t = (s ?? "").toString().trim();
+    if (!t) return NaN;
+    const n = Number(t);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  // ===== state & elements =====
+  let records = [];
+
+  const elFile = document.getElementById("file");
+  const elRender = document.getElementById("render");
+  const elCopy = document.getElementById("copy");
+  const elDownload = document.getElementById("download");
+  const elList = document.getElementById("list");
+  const elQ = document.getElementById("q");
+  const elOrder = document.getElementById("order");
+  const elLimit = document.getElementById("limit");
+  const elFormat = document.getElementById("format");
+  const elWarn = document.getElementById("warn");
+  const elNAll = document.getElementById("nAll");
+  const elNShow = document.getElementById("nShow");
+  const elCols = document.getElementById("cols");
+  const elSrc = document.getElementById("src");
+
+  function warn(msg) { elWarn.textContent = msg; elWarn.classList.add("show"); }
+  function clearWarn() { elWarn.textContent = ""; elWarn.classList.remove("show"); }
+  function enableActions() { elRender.disabled = false; elCopy.disabled = false; elDownload.disabled = false; }
+
+  function loadFromText(csvText, sourceLabel) {
+    clearWarn();
+    const rawRows = parseCSV(csvText);
+    if (rawRows.length < 2) { warn("CSVの行数が不足しています（ヘッダ＋データが必要です）。"); return; }
+
+    const headers = rawRows[0].map(normalizeKey);
+    elCols.textContent = headers.join(", ");
+    elNAll.textContent = String(rawRows.length - 1);
+    elSrc.textContent = sourceLabel;
+
+    const idx = {};
+    headers.forEach((h, i) => { idx[h] = i; });
+
+    const hasSeq = ("packet_sequence" in idx) || ("sequence" in idx);
+    const hasRoute = ("route_key" in idx) || ("route" in idx);
+
+    if (!hasSeq) warn("packet_sequence 列が見つかりません。");
+    if (!hasRoute) warn("route_key 列が見つかりません。");
+
+    // 任意列
+    const cols = {
+      send_height: idx["send_height"],
+      send_tx_index: idx["send_tx_index"],
+      forward_port: idx["forward_port"],
+      forward_channel: idx["forward_channel"],
+      forward_receiver: idx["forward_receiver"],
+      terminal_chain: idx["terminal_chain"],
+      memo_json: idx["memo_json"],
+      route_key: idx["route_key"] ?? idx["route"],
+      packet_sequence: idx["packet_sequence"] ?? idx["sequence"],
+    };
+
+    records = rawRows.slice(1).map((r) => {
+      const seq = r[cols.packet_sequence] ?? "";
+      const route = r[cols.route_key] ?? "";
+      return {
+        seqRaw: seq,
+        seqNum: toNumOrNaN(seq),
+        route: route,
+        send_height: (cols.send_height != null) ? r[cols.send_height] : "",
+        send_tx_index: (cols.send_tx_index != null) ? r[cols.send_tx_index] : "",
+        forward_port: (cols.forward_port != null) ? r[cols.forward_port] : "transfer",
+        forward_channel: (cols.forward_channel != null) ? r[cols.forward_channel] : "",
+        forward_receiver: (cols.forward_receiver != null) ? r[cols.forward_receiver] : "",
+        terminal_chain: (cols.terminal_chain != null) ? r[cols.terminal_chain] : "",
+        memo_json: (cols.memo_json != null) ? r[cols.memo_json] : "",
+      };
+    });
+
+    enableActions();
+    render();
+  }
+
+  async function autoLoad() {
+    const params = new URLSearchParams(location.search);
+    const csvUrl = params.get("csv") || DEFAULT_CSV_URL;
+
+    try {
+      const res = await fetch(csvUrl, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      loadFromText(text, `auto:${csvUrl}`);
+    } catch (e) {
+      warn(
+        `自動読み込みに失敗しました（${csvUrl}）。\n` +
+        `対策: python3 -m http.server で開く / 相対パス確認 / ファイル選択で読み込む。\n` +
+        `詳細: ${e}`
+      );
+      elSrc.textContent = `auto failed: ${csvUrl}`;
+    }
+  }
+
+  function formatLine(rec) {
+    const fmt = elFormat.value;
+    const seq = (rec.seqRaw ?? "").toString().trim();
+    const route = (rec.route ?? "").toString().trim();
+    if (fmt === "jp") return `sequence番号: ${seq} : ${route}`;
+    if (fmt === "simple") return `${seq} : ${route}`;
+    if (fmt === "route_only") return route;
+    return `${seq} : ${route}`;
+  }
+
+  function render() {
+    if (!records.length) return;
+
+    const q = (elQ.value ?? "").toString().trim().toLowerCase();
+    const order = elOrder.value;
+    const limit = Number(elLimit.value);
+
+    let filtered = records.slice();
+    if (q) {
+      filtered = filtered.filter((rec) => {
+        const memo = (rec.memo_json || "") + " " + (rec.forward_receiver || "") + " " + (rec.forward_channel || "");
+        const s = `${rec.seqRaw} ${rec.route} ${memo}`.toLowerCase();
+        return s.includes(q);
+      });
+    }
+
+    filtered.sort((a, b) => {
+      const an = a.seqNum, bn = b.seqNum;
+      const aBad = Number.isNaN(an), bBad = Number.isNaN(bn);
+      if (aBad && !bBad) return 1;
+      if (!aBad && bBad) return -1;
+      if (aBad && bBad) return (a.seqRaw ?? "").localeCompare(b.seqRaw ?? "");
+      return (order === "asc") ? (an - bn) : (bn - an);
+    });
+
+    if (limit > 0) filtered = filtered.slice(0, limit);
+    elNShow.textContent = String(filtered.length);
+
+    const fmt = elFormat.value;
+    elList.innerHTML = filtered.map((rec) => {
+      const seq = (rec.seqRaw ?? "").toString().trim();
+      const route = (rec.route ?? "").toString().trim();
+
+      if (fmt === "route_only") {
+        return `
+          <div class="item mono">
+            ${escapeHTML(route)} <span class="pill mono">seq=${escapeHTML(seq)}</span>
+            ${renderIconsRow(route)}
+            ${renderDetails(rec)}
+          </div>
+        `;
+      }
+      return `
+        <div class="item mono">
+          ${escapeHTML(formatLine(rec))}
+          ${renderIconsRow(route)}
+          ${renderDetails(rec)}
+        </div>
+      `;
+    }).join("");
+
+    window.__visibleLines = filtered.map(formatLine);
+  }
+
+  // file fallback
+  elFile.addEventListener("change", async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const text = await f.text();
+    loadFromText(text, `file:${f.name}`);
+  });
+
+  // controls
+  elRender.addEventListener("click", render);
+  elQ.addEventListener("input", render);
+  elOrder.addEventListener("change", render);
+  elLimit.addEventListener("change", render);
+  elFormat.addEventListener("change", render);
+
+  elCopy.addEventListener("click", async () => {
+    const lines = window.__visibleLines || [];
+    await navigator.clipboard.writeText(lines.join("\n"));
+    warn(`コピーしました（${lines.length} 行）。`);
+    setTimeout(clearWarn, 1500);
+  });
+
+  elDownload.addEventListener("click", () => {
+    const lines = window.__visibleLines || [];
+    const text = lines.join("\n");
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "sequence_routes.txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  document.addEventListener("DOMContentLoaded", autoLoad);
+</script>
+</body>
+</html>

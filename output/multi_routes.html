@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PFM Routes Viewer (Celestia / Cosmos / Osmosis)</title>
+  <style>
+    :root{
+      --bg:#0b0f14; --panel:#121926; --panel2:#0f1520;
+      --text:#e6edf3; --muted:#9fb0c0; --border:#223044;
+      --warn:#f2cc60; --accent:#66d9ef;
+    }
+    *{ box-sizing:border-box; }
+    body{ margin:0; font-family:ui-sans-serif,system-ui; background:var(--bg); color:var(--text); }
+    header{ padding:16px 20px; border-bottom:1px solid var(--border); }
+    h1{ margin:0 0 6px 0; font-size:18px; font-weight:650; }
+    .sub{ margin:0; color:var(--muted); font-size:13px; line-height:1.4; }
+    main{ padding:16px 20px 40px; max-width:1200px; margin:0 auto; }
+
+    .panel{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px; }
+
+    .tabs{ display:flex; gap:8px; flex-wrap:wrap; }
+    .tabbtn{
+      padding:8px 10px; border-radius:10px; border:1px solid var(--border);
+      background:#152033; color:var(--text); cursor:pointer; font-weight:650; font-size:13px;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .tabbtn.active{ border-color: var(--accent); }
+    .tabbtn .count{ color: var(--muted); font-weight:600; }
+
+    .row{ display:grid; grid-template-columns: 1.2fr .9fr .9fr; gap:10px; align-items:end; margin-top:12px; }
+    .field label{ display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
+    .field input[type="text"], .field select{
+      width:100%; padding:10px; border-radius:10px; border:1px solid var(--border);
+      background:var(--panel2); color:var(--text); outline:none;
+    }
+
+    .warnbox{
+      border-left:4px solid var(--warn);
+      padding:10px 12px; background:rgba(242,204,96,0.08);
+      border-radius:10px; color:var(--text); font-size:13px; margin-top:10px; display:none;
+      white-space:pre-wrap;
+    }
+    .warnbox.show{ display:block; }
+
+    .stats{ display:flex; gap:16px; flex-wrap:wrap; color:var(--muted); font-size:13px; margin-top:12px; }
+    .stat b{ color:var(--text); }
+
+    .list{ border-top:1px solid var(--border); margin-top:12px; padding-top:10px; }
+    .item{
+      padding:10px; border:1px solid var(--border); border-radius:10px;
+      background:rgba(255,255,255,0.02); margin-bottom:8px;
+      line-height:1.35; white-space:pre-wrap; word-break:break-word;
+    }
+    .mono{ font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace; }
+
+    /* icons row */
+    .iconsRow{
+      margin-top:10px; padding-top:10px; border-top:1px solid var(--border);
+      display:flex; align-items:center; flex-wrap:wrap; gap:10px;
+    }
+    .hop{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 8px; border:1px solid var(--border); border-radius:10px;
+      background:rgba(255,255,255,0.02);
+    }
+    .hopLabel{ color:var(--text); }
+    .arrow{ color:var(--muted); font-weight:700; }
+    .chainIcon{
+      width:18px; height:18px; object-fit:contain; display:inline-block; vertical-align:middle; border-radius:4px;
+    }
+
+    details.detailBox{ margin-top:10px; padding-top:10px; border-top:1px solid var(--border); }
+    details.detailBox > summary{
+      cursor:pointer; color: var(--muted); font-size: 13px; user-select:none; list-style:none; outline:none;
+    }
+    details.detailBox > summary::-webkit-details-marker{ display:none; }
+    pre.memo{
+      margin: 8px 0 0 0; padding: 10px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--panel2);
+      overflow:auto; white-space: pre; line-height: 1.35; font-size: 12px;
+    }
+    .k{ color: var(--muted); font-size:12px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>PFM Routes Viewer</h1>
+  <p class="sub">Celestia / Cosmos Hub / Osmosis のPFM（意図された経路）をタブで切替表示します。アイコンは <span class="mono">./icons/*.png</span> を参照します。</p>
+  <p class="sub">必要CSV: <span class="mono">./celestia_pfm_trace/pfm_sequence_routes_named.csv</span>, <span class="mono">./cosmos_pfm_trace/pfm_sequence_routes_named.csv</span>, <span class="mono">./osmosis_pfm_trace/pfm_sequence_routes_named.csv</span></p>
+</header>
+
+<main>
+  <div class="panel">
+    <div class="tabs">
+      <button class="tabbtn active" id="tab-celestia">Celestia <span class="count" id="cnt-celestia">-</span></button>
+      <button class="tabbtn" id="tab-cosmos">Cosmos Hub <span class="count" id="cnt-cosmos">-</span></button>
+      <button class="tabbtn" id="tab-osmosis">Osmosis <span class="count" id="cnt-osmosis">-</span></button>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>フィルタ（route_key / memo / receiver / seq）</label>
+        <input id="q" type="text" placeholder="例: channel-141 / Noble / forward / 1325" />
+      </div>
+      <div class="field">
+        <label>並び順</label>
+        <select id="order">
+          <option value="asc">sequence 昇順</option>
+          <option value="desc">sequence 降順</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>最大表示件数</label>
+        <select id="limit">
+          <option value="200">200</option>
+          <option value="500">500</option>
+          <option value="1000">1000</option>
+          <option value="5000">5000</option>
+          <option value="0">制限なし</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="warn" class="warnbox"></div>
+
+    <div class="stats">
+      <div class="stat">アクティブ: <b id="activeName">Celestia</b></div>
+      <div class="stat">読み込み行数: <b id="nAll">-</b></div>
+      <div class="stat">表示行数: <b id="nShow">-</b></div>
+      <div class="stat">読み込み元: <b id="src">auto</b></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="list" id="list"></div>
+  </div>
+</main>
+
+<script>
+  const SOURCES = {
+    celestia: { name: "Celestia",   csv: "./celestia_pfm_trace/pfm_sequence_routes_named.csv" },
+    cosmos:   { name: "Cosmos Hub", csv: "./cosmos_pfm_trace/pfm_sequence_routes_named.csv" },
+    osmosis:  { name: "Osmosis",    csv: "./osmosis_pfm_trace/pfm_sequence_routes_named.csv" },
+  };
+
+  function normChainName(name) {
+    const n = (name || "").trim();
+    const m = { "Cosmos":"Cosmos Hub", "CosmosHub":"Cosmos Hub", "CosmosHub-4":"Cosmos Hub", "Milky Way":"MilkyWay" };
+    return m[n] || n;
+  }
+  function chainSlug(chainName) {
+    const n = normChainName(chainName);
+    const m = {
+      "Celestia":"celestia", "Osmosis":"osmosis", "Stride":"stride", "Neutron":"neutron",
+      "Noble":"noble", "Nolus":"nolus", "MilkyWay":"milkyway", "Cosmos Hub":"cosmos", "Unknown":"unknown",
+      "Kava":"kava", "Secret":"secret", "Terra":"terra", "Dymension":"dymension", "Band":"band", "Injective":"injective",
+      "Axelar":"axelar", "Archway":"archway", "Elys":"elys", "Umee":"umee", "Stargaze":"stargaze", "Coreum":"coreum",
+      "Mantrachain":"mantra", "Zigzag":"zigzag", "dYdX":"dydx", "Provenance":"provenance",
+    };
+    return m[n] || "unknown";
+  }
+  function escapeHTML(s){
+    return (s ?? "").toString().replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+  }
+  function iconImg(chainName){
+    const slug = chainSlug(chainName);
+    const png = `./icons/${slug}.png`;
+    const unk = `./icons/unknown.png`;
+    const onerr = `this.onerror=null; this.src='${unk}';`;
+    return `<img class="chainIcon" src="${png}" alt="${escapeHTML(chainName)}" onerror="${onerr}">`;
+  }
+
+  function parseRouteKey(routeKey){
+    const parts = (routeKey || "").split("->").map(s=>s.trim()).filter(Boolean);
+    return parts.map(p=>{
+      const m = p.match(/^(.+?)\\s*\\((.+?)\\)\\s*$/);
+      if(!m) return {chain:p, channel:""};
+      return {chain:m[1].trim(), channel:m[2].trim()};
+    });
+  }
+  function renderIconsRow(routeKey){
+    const hops = parseRouteKey(routeKey);
+    if(!hops.length) return "";
+    const nodes = hops.map((h,i)=>{
+      const chain = normChainName(h.chain);
+      const chan = h.channel || "";
+      const node = `
+        <span class="hop mono">
+          ${iconImg(chain)}
+          <span class="hopLabel">${escapeHTML(chain)}(${escapeHTML(chan)})</span>
+        </span>`;
+      const arrow = (i < hops.length - 1) ? `<span class="arrow mono">→</span>` : "";
+      return node + arrow;
+    }).join("");
+    return `<div class="iconsRow">${nodes}</div>`;
+  }
+
+  function tryParseJSON(s){ try { return JSON.parse(s); } catch { return null; } }
+  function buildMemoPretty(rec){
+    if(rec.memo_json){
+      const obj = tryParseJSON(rec.memo_json);
+      if(obj) return JSON.stringify(obj, null, 2);
+      return rec.memo_json;
+    }
+    const fwd = {};
+    if(rec.forward_receiver) fwd.receiver = rec.forward_receiver;
+    if(rec.forward_port) fwd.port = rec.forward_port;
+    if(rec.forward_channel) fwd.channel = rec.forward_channel;
+    const memoObj = Object.keys(fwd).length ? { forward: fwd } : {};
+    return JSON.stringify(memoObj, null, 2);
+  }
+  function renderDetails(rec){
+    return `
+      <details class="detailBox">
+        <summary>詳細（PFM memo）</summary>
+        <div class="k mono">PFM memo</div>
+        <pre class="memo mono">${escapeHTML(buildMemoPretty(rec))}</pre>
+      </details>`;
+  }
+
+  // CSV parse
+  function parseCSV(text){
+    const rows=[]; let row=[]; let cur=""; let inQuotes=false;
+    for(let i=0;i<text.length;i++){
+      const ch=text[i], next=text[i+1];
+      if(inQuotes){
+        if(ch === '"' && next === '"'){ cur+='"'; i++; }
+        else if(ch === '"') inQuotes=false;
+        else cur+=ch;
+        continue;
+      }
+      if(ch === '"'){ inQuotes=true; continue; }
+      if(ch === ','){ row.push(cur); cur=""; continue; }
+      if(ch === '\r') continue;
+      if(ch === '\n'){ row.push(cur); rows.push(row); row=[]; cur=""; continue; }
+      cur+=ch;
+    }
+    if(cur.length>0 || row.length>0){ row.push(cur); rows.push(row); }
+    return rows;
+  }
+  function normalizeKey(s){ return (s||"").trim(); }
+  function toNumOrNaN(s){
+    const t=(s??"").toString().trim();
+    if(!t) return NaN;
+    const n=Number(t);
+    return Number.isFinite(n)? n : NaN;
+  }
+
+  const store = {
+    celestia: { loaded:false, rows:[] },
+    cosmos:   { loaded:false, rows:[] },
+    osmosis:  { loaded:false, rows:[] },
+  };
+  let activeKey = "celestia";
+
+  const elWarn = document.getElementById("warn");
+  const elList = document.getElementById("list");
+  const elQ = document.getElementById("q");
+  const elOrder = document.getElementById("order");
+  const elLimit = document.getElementById("limit");
+  const elNAll = document.getElementById("nAll");
+  const elNShow = document.getElementById("nShow");
+  const elSrc = document.getElementById("src");
+  const elActiveName = document.getElementById("activeName");
+
+  function warn(msg){ elWarn.textContent = msg; elWarn.classList.add("show"); }
+  function clearWarn(){ elWarn.textContent=""; elWarn.classList.remove("show"); }
+
+  async function fetchAndLoad(key){
+    const src = SOURCES[key];
+    try{
+      const res = await fetch(src.csv, { cache:"no-store" });
+      if(!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const raw = parseCSV(text);
+      if(raw.length < 2) throw new Error("CSV rows < 2");
+
+      const headers = raw[0].map(normalizeKey);
+      const idx = {}; headers.forEach((h,i)=> idx[h]=i);
+
+      const seqCol = idx["packet_sequence"] ?? idx["sequence"];
+      const routeCol = idx["route_key"] ?? idx["route"];
+      if(seqCol == null || routeCol == null) throw new Error("required columns not found: packet_sequence/route_key");
+
+      const cols = {
+        memo_json: idx["memo_json"],
+        forward_receiver: idx["forward_receiver"],
+        forward_channel: idx["forward_channel"],
+        forward_port: idx["forward_port"],
+      };
+
+      const rows = raw.slice(1).map(r => ({
+        seqRaw: r[seqCol] ?? "",
+        seqNum: toNumOrNaN(r[seqCol] ?? ""),
+        route:  r[routeCol] ?? "",
+        memo_json: cols.memo_json != null ? r[cols.memo_json] : "",
+        forward_receiver: cols.forward_receiver != null ? r[cols.forward_receiver] : "",
+        forward_channel: cols.forward_channel != null ? r[cols.forward_channel] : "",
+        forward_port: cols.forward_port != null ? r[cols.forward_port] : "transfer",
+      }));
+
+      store[key] = { loaded:true, rows };
+      document.getElementById(`cnt-${key}`).textContent = `(${rows.length})`;
+      return true;
+    } catch(e){
+      store[key] = { loaded:false, rows:[] };
+      document.getElementById(`cnt-${key}`).textContent = "(0)";
+      return false;
+    }
+  }
+
+  function setActive(key){
+    activeKey = key;
+    document.getElementById("tab-celestia").classList.toggle("active", key==="celestia");
+    document.getElementById("tab-cosmos").classList.toggle("active", key==="cosmos");
+    document.getElementById("tab-osmosis").classList.toggle("active", key==="osmosis");
+    elActiveName.textContent = SOURCES[key].name;
+    render();
+  }
+
+  function render(){
+    clearWarn();
+    const st = store[activeKey];
+    if(!st.loaded){
+      warn(`CSVが読み込めません: ${SOURCES[activeKey].csv}`);
+      elList.innerHTML = "";
+      elNAll.textContent = "0";
+      elNShow.textContent = "0";
+      return;
+    }
+
+    const q = (elQ.value||"").trim().toLowerCase();
+    const order = elOrder.value;
+    const limit = Number(elLimit.value);
+
+    let rows = st.rows.slice();
+    if(q){
+      rows = rows.filter(r=>{
+        const s = `${r.seqRaw} ${r.route} ${r.memo_json} ${r.forward_receiver} ${r.forward_channel}`.toLowerCase();
+        return s.includes(q);
+      });
+    }
+
+    rows.sort((a,b)=>{
+      const an=a.seqNum, bn=b.seqNum;
+      const aBad=Number.isNaN(an), bBad=Number.isNaN(bn);
+      if(aBad && !bBad) return 1;
+      if(!aBad && bBad) return -1;
+      if(aBad && bBad) return (a.seqRaw||"").localeCompare(b.seqRaw||"");
+      return (order==="asc") ? (an-bn) : (bn-an);
+    });
+
+    if(limit>0) rows = rows.slice(0, limit);
+
+    elNAll.textContent = String(st.rows.length);
+    elNShow.textContent = String(rows.length);
+    elSrc.textContent = `auto: ${SOURCES[activeKey].csv}`;
+
+    elList.innerHTML = rows.map(r=>{
+      const seq = (r.seqRaw||"").toString().trim();
+      const route = (r.route||"").toString().trim();
+      return `
+        <div class="item mono">
+          ${escapeHTML(`sequence番号: ${seq} : ${route}`)}
+          ${renderIconsRow(route)}
+          ${renderDetails(r)}
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function init(){
+    await Promise.all([
+      fetchAndLoad("celestia"),
+      fetchAndLoad("cosmos"),
+      fetchAndLoad("osmosis"),
+    ]);
+    setActive("celestia");
+  }
+
+  document.getElementById("tab-celestia").addEventListener("click", ()=>setActive("celestia"));
+  document.getElementById("tab-cosmos").addEventListener("click", ()=>setActive("cosmos"));
+  document.getElementById("tab-osmosis").addEventListener("click", ()=>setActive("osmosis"));
+
+  elQ.addEventListener("input", render);
+  elOrder.addEventListener("change", render);
+  elLimit.addEventListener("change", render);
+
+  document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
