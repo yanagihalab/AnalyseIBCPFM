@@ -9,10 +9,26 @@ fitted to the PFM sample.
 | Table 3, Osmosis height check | Public PFM CSV | Send-height restriction only, not a reconstruction of historical raw coverage |
 | Fig. 4, PFM histograms | Public PFM CSV | Three empirical views, plus a log-log CCDF as a fourth panel |
 | Raw PFM event extraction | User-supplied Osmosis blocks and execution results | Offline parser; historical raw JSON not bundled |
-| Axelar Interval B mixtures | User-supplied matched-route CSV or 644 durations | Re-fit and diagnostic plot, not the original fitting environment |
+| Axelar Interval B mixtures | Public sorted duration column | Re-fit and diagnostic plot, not the original fitting environment |
 
-These commands cover the analyses listed above, not every figure in the
-article. The downloadable PFM data are not single-hop or Axelar inputs.
+### Figure index
+
+Figure numbers refer to the original version, before any renumbering.
+These are analytical reconstructions, not copies of the published artwork.
+
+| Figure | Subject | Command below | Output and coverage |
+| --- | --- | --- | --- |
+| 1 | PFM success/error flow | None | Conceptual diagram |
+| 2 | Off-chain and on-chain timing domains | None | Conceptual diagram |
+| 3 | Historical Cosmos Hub to Osmosis | Not available | Individual historical observations missing. Do not substitute the opposite direction below. |
+| 4 | PFM time distribution | Step 3, all | `pfm.png`: panels a-c plus a new CCDF. Table 3 filter is a separate check. |
+| 5 | Final and intermediate chains | Step 5 | `fig5.png`: replot of published counts, all 2,873 sends |
+| 6 | Axelar measurement endpoints | None | Conceptual diagram |
+| 7 | Four latency distributions | Step 6 with source | `fig7.png`, `table6.tsv`; reconstructed bins |
+| 8 | Three component pairs | Step 6 with source | `fig8.png`, `table7.tsv`; separate from daily correlations |
+| 9 | Mixture fits and Q-Q diagnostic | Step 6 | `fig9_ad.png` from public B; `fig9.png` with source, panel c not numerically reproduced |
+
+The downloadable PFM data are not single-hop or Axelar inputs.
 
 ## 1. Set up the environment
 
@@ -23,15 +39,15 @@ access. The actual analysis runs offline, without a node or credentials.
 ```sh
 git clone https://github.com/yanagihalab/AnalyseIBCPFM.git
 cd AnalyseIBCPFM
-docker build -t analyseibcpfm:repro13 .
+docker build -t analyseibcpfm:figures .
 mkdir -p artifacts
-docker run --rm --network none --entrypoint python analyseibcpfm:repro13 -m unittest -v test_reproduction
+docker run --rm --network none --entrypoint python analyseibcpfm:figures -m unittest -v test_reproduction
 ```
 
 Expect three tests to pass: public window statistics, a synthetic two-height
 trace (including a failed transaction), and rejection of invalid traces.
-Use fresh output names on repeat runs. The image includes two public CSV
-inputs, scripts and pinned dependencies, not local raw input directories.
+Use fresh output names on repeat runs. The image includes the public CSV inputs listed below, the scripts and
+pinned dependencies. It does not include local raw input directories.
 
 Without Docker, use CPython 3.12.16 in a fresh environment:
 
@@ -69,11 +85,11 @@ Example for a separate 1,000-height validation slice, **not Table 3**:
 ```sh
 docker run --rm --network none --user "$(id -u):$(id -g)" \
   -v "$PWD/input:/in:ro" -v "$PWD/artifacts:/out" \
-  --entrypoint python analyseibcpfm:repro13 extract_pfm.py \
+  --entrypoint python analyseibcpfm:figures extract_pfm.py \
   --blocks /in/blocks --results /in/results --start 66190052 --end 66191051 \
   --output /out/events.csv
 docker run --rm --network none --user "$(id -u):$(id -g)" \
-  -v "$PWD/artifacts:/out" analyseibcpfm:repro13 \
+  -v "$PWD/artifacts:/out" analyseibcpfm:figures \
   --events /out/events.csv --figure /out/events.png
 ```
 
@@ -109,12 +125,12 @@ It does not read step 2 outputs unless explicitly given `--events`.
 
 ```sh
 docker run --rm --network none --user "$(id -u):$(id -g)" \
-  -v "$PWD/artifacts:/out" analyseibcpfm:repro13 \
+  -v "$PWD/artifacts:/out" analyseibcpfm:figures \
   --window all --figure /out/pfm.png --tables /out/all
 docker run --rm --network none --user "$(id -u):$(id -g)" \
-  -v "$PWD/artifacts:/out" analyseibcpfm:repro13 \
+  -v "$PWD/artifacts:/out" analyseibcpfm:figures \
   --window table3 --figure /out/pfm_table3.png --tables /out/table3
-docker run --rm --network none analyseibcpfm:repro13 --window beyond
+docker run --rm --network none analyseibcpfm:figures --window beyond
 ```
 
 Local equivalents:
@@ -143,6 +159,10 @@ to 1e-8 s, including mean 1012.485076685 s and p90 48.383045006 s.
 Historical `success` here denotes an observed ACK. Pending observations
 are neither assigned zero duration nor counted as timeouts.
 
+The manuscript uses strictly greater than 600 seconds. The CCDF includes
+equality. No observed duration equals 600 s in this snapshot, so both
+definitions give the counts in the last column.
+
 The 300 dpi PNG shows 0-150 s, 0-600 s and 1-1,000 s views (40, 60 and
 70 equal-width bins spanning the minimum to maximum **within each view**).
 The third uses log counts. The additional panel plots the full selected
@@ -153,26 +173,23 @@ empirical CDF at each distinct duration (2,865 for all ACKs).
 
 ## 4. Re-fit Axelar Interval B independently
 
-[fit_interval_b.py](fit_interval_b.py) requires one of the following
-**separately supplied** CSV inputs, named `input/axelar.csv` below:
-
-* 651 route records with `command_id`, `packet_src_channel`,
-  `packet_dst_channel`, `packet_sequence`, `ibc_match_status`,
-  `axelar_recv_time` and `approval_time` (ISO 8601 UTC). Use the 644
-  matched rows (`ok`), not the seven `rpc_error` rows without receipt
-  times. Interval B is Ethereum approval time minus Axelar receipt time.
-* Or a single column named `interval_b_s` with those 644 durations in seconds.
+[fit_interval_b.py](fit_interval_b.py) uses the included
+[644 sorted durations](data/interval_b.csv) in seconds. The measured
+interval is Ethereum approval time minus Axelar receipt time (UTC).
+These are the 644 matched records from 651 transfers. Seven records with
+missing receipt timestamps (`rpc_error`) are not used for this fit. The
+single column does not contain transaction identifiers or observation order.
 
 ```sh
 docker run --rm --network none --user "$(id -u):$(id -g)" \
-  -v "$PWD/input/axelar.csv:/input.csv:ro" -v "$PWD/artifacts:/out" \
-  --entrypoint python analyseibcpfm:repro13 fit_interval_b.py /input.csv --out /out/fit
+  -v "$PWD/artifacts:/out" --entrypoint python analyseibcpfm:figures \
+  fit_interval_b.py data/interval_b.csv --out /out/fit
 ```
 
 Local equivalent:
 
 ```sh
-python fit_interval_b.py input/axelar.csv --out artifacts/fit
+python fit_interval_b.py data/interval_b.csv --out artifacts/fit
 ```
 
 Outputs: `interval_b.csv` (sorted durations only), `mixture.tsv` (parameters
@@ -191,3 +208,80 @@ do not identify a specific network mechanism.
 These are re-analysis checks, not significance tests or proof of the
 original optimizer settings. Small numerical differences may occur across
 platforms. No raw transfer identifiers are written by the fitting script.
+
+## 5. Replot route counts and a separate direct-IBC comparison
+
+```sh
+docker run --rm --network none --user "$(id -u):$(id -g)" \
+  -v "$PWD/artifacts:/out" --entrypoint python analyseibcpfm:figures \
+  draw_routes.py --out /out/routes
+```
+
+Local equivalent: `python draw_routes.py --out artifacts/routes`.
+
+* `fig5.png` uses the two published counts files in
+  [plots_pies](output/osmosis_pfm_trace/plots_pies). The denominator is
+  all 2,873 sends, not only the ACKs. The existing "Other" bins are retained.
+  The two largest named final destinations are neutron (13.9%) and secret
+  (12.1%); the two largest intermediate chains are Noble (51.2%) and
+  Cosmos Hub (32.4%).
+* `direct_comparison.png` is a **new supplementary comparison**, not Fig. 3.
+  [direct_ack_bins.csv](data/direct_ack_bins.csv) contains counts in
+  one-second bins [left_s, left_s + 1). Select Osmosis sends from
+  2026-06-30 00:00 through 2026-07-16 00:00 UTC (exclusive upper bound).
+  Follow each for 24 hours, including the remainder of July 16.
+  Identify transfer-port sends in successful transactions with an empty
+  packet memo and source/destination channels 0/141 (Cosmos Hub) or
+  6994/2 (Celestia). This is an observed exit from Osmosis, not proof of
+  the full user route. Do not restrict to top-level transfer messages.
+  Match by source and destination channel plus sequence. Use elapsed
+  Osmosis header time to an observed ACK, including any error ACK.
+  Of 5,806 and 1,234 sends, respectively, 5,806 and 1,233 have an ACK
+  within 24 hours. Normalize within those ACKs; no value is imputed for
+  the other send. Individual raw records are not included in this file.
+
+## 6. Draw the Axelar figures
+
+Run the two public panels from the sorted seconds column:
+
+```sh
+docker run --rm --network none --user "$(id -u):$(id -g)" \
+  -v "$PWD/artifacts:/out" --entrypoint python analyseibcpfm:figures \
+  draw_axelar.py --out /out/b
+```
+
+Local equivalent: `python draw_axelar.py --out artifacts/b`. The Q-Q
+panel uses the inverse fitted mixture CDF at (rank - 0.5)/644.
+
+For Figs. 7, 8 and all four panels of Fig. 9, **additional paired
+observations are required**. Do not pair independently sorted columns.
+Provide `input/axelar.csv` with the original 651 rows: command_id,
+packet_src_channel, packet_dst_channel, packet_sequence, ibc_match_status,
+packet_timestamp, axelar_recv_time, approval_time,
+contract_call_executed_time and source_to_cce_seconds. The timestamps
+are ISO 8601 UTC. The script checks the 644 matched B durations against
+the public file before using the paired observations.
+
+```sh
+docker run --rm --network none --user "$(id -u):$(id -g)" \
+  -v "$PWD/input/axelar.csv:/in.csv:ro" -v "$PWD/artifacts:/out" \
+  --entrypoint python analyseibcpfm:figures \
+  draw_axelar.py --source /in.csv --out /out/axelar
+```
+
+Local equivalent: `python draw_axelar.py --source input/axelar.csv --out artifacts/axelar`.
+
+* A: send to receipt; B: receipt to approval; C: approval to execution.
+  For the total, the recorded millisecond value has median 80.7755 s,
+  versus 80.7753125 s from subtracting high-resolution timestamps.
+  The script checks the difference before using the recorded total.
+  The reconstructed bin widths are 0.25, 5, 12 and 10 s respectively.
+* Pairwise Pearson and Spearman coefficients for A-B, A-C and B-C
+  should be (0.022, 0.032), (0.066, 0.053) and (0.055, 0.039).
+* `fits.tsv` reports model diagnostics. B uses step 4. B+C and C use a
+  two-component Gaussian EM re-fit initialized from the observed extremes
+  and Lloyd clustering, adding 1e-6 to each variance. B and B+C match
+  Table 9 at printed precision. **Panel 9(c) is diagnostic only:** C gives
+  AIC/BIC/KS 3717.5/3739.8/0.5244 versus 3782.0/3804.3/0.5241 reported.
+  The original fitting settings for C have not been verified. The
+  continuous approximation describes this discrete sample poorly.
