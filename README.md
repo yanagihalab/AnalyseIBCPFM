@@ -5,6 +5,18 @@ acknowledgements and Axelar latency statistics. These are separate samples.
 See the [duration data, cohort definitions and reuse scope](data/latency/)
 and [offline analysis](reproduce_latency.py). No node is needed for these CSVs.
 
+### Licenses for the paired latency release
+
+| Files covered | License |
+| --- | --- |
+| [single_hop.csv](data/latency/single_hop.csv) and [axelar.csv](data/latency/axelar.csv) | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [reproduce_latency.py](reproduce_latency.py) and [test_latency.py](test_latency.py) | [MIT License](LICENSES/MIT.txt) |
+
+These licenses apply only to the four files listed, not to the repository
+as a whole. See the [attribution and scope notes](data/latency/README.md#licenses-and-attribution).
+
+### Analysis coverage
+
 | Target | Input | Reproduction status |
 | --- | --- | --- |
 | Table 3, Osmosis height check | Public PFM CSV | Send-height restriction only, not a reconstruction of historical raw coverage |

@@ -93,9 +93,23 @@ rows to the earlier single-hop bins, sorted interval B and interval C
 counts. They verify analysis inputs, not reconstruction of raw events.
 Run `shasum -a 256 -c SHA256SUMS` from this directory to check the CSVs.
 
-GitHub visibility is public. No new reuse license is granted by this
-release. See [GitHub's licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
-For permissions beyond applicable law and platform terms, contact the
-rights holders. Third-party rights, dependencies and pre-existing
-repository materials are unchanged. To identify the version used, cite
-the repository, exact commit and CSV filenames.
+## Licenses and attribution
+
+The AnalyseIBCPFM latency analysis contributors license their contributions
+to [single_hop.csv](single_hop.csv) and [axelar.csv](axelar.csv) under
+[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+(SPDX: `CC-BY-4.0`; [license text](../../LICENSES/CC-BY-4.0.txt)).
+Credit the creators, link to the source and license, and indicate any changes.
+
+Suggested credit: AnalyseIBCPFM latency analysis contributors (2026),
+*Single-hop IBC and Axelar analysis datasets*, [source](https://github.com/yanagihalab/AnalyseIBCPFM/tree/main/data/latency),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+For reproducibility, include the CSV filename and commit used.
+
+The new [analysis script](../../reproduce_latency.py) and
+[tests](../../test_latency.py) are licensed under the [MIT License](../../LICENSES/MIT.txt).
+Retain its copyright and permission notices in copies or substantial portions.
+
+These grants do not relicense the other repository files, including the
+historical PFM data, earlier aggregate tables, scripts called by `--paper`,
+or third-party dependencies. Underlying third-party rights are unaffected.

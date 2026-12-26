@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 AnalyseIBCPFM latency analysis contributors
 """Cross-check the released observations against the earlier public aggregates."""
 
 import unittest

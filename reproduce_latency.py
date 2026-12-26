@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 AnalyseIBCPFM latency analysis contributors
 """Reproduce single-hop IBC and daily Axelar statistics from public durations."""
 
 import argparse
