@@ -9,6 +9,7 @@ import unittest
 import numpy as np
 
 from extract_pfm import extract, records
+from draw_axelar import c_samples, gaussian
 from reproduce_pfm import check_snapshot, select_rows
 
 
@@ -34,6 +35,16 @@ def example():
 
 
 class ReproductionTests(unittest.TestCase):
+    def test_interval_c_primary_and_sensitivity(self):
+        main, expanded = c_samples()
+        self.assertEqual((main.size, expanded.size), (644, 651))
+        np.testing.assert_array_equal(expanded, np.sort(np.r_[main, [24.] * 6, 48.]))
+        for y, expected in [(main, (3717.5, 3739.8, 0.5244)),
+                            (expanded, (3782.0, 3804.3, 0.5241))]:
+            result = gaussian(y)
+            self.assertEqual((round(result["AIC"], 1), round(result["BIC"], 1),
+                              round(result["KS"], 4)), expected)
+
     def test_public_windows(self):
         self.assertEqual(set(select_rows().index),
                          set(select_rows(window="table3").index) | set(select_rows(window="beyond").index))

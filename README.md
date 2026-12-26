@@ -10,6 +10,7 @@ fitted to the PFM sample.
 | Fig. 4, PFM histograms | Public PFM CSV | Three empirical views, plus a log-log CCDF as a fourth panel |
 | Raw PFM event extraction | User-supplied Osmosis blocks and execution results | Offline parser; historical raw JSON not bundled |
 | Axelar Interval B mixtures | Public sorted duration column | Re-fit and diagnostic plot, not the original fitting environment |
+| Axelar Interval C | Public exact frequency table | Step 7: 644 matched transfers for the primary analysis, 651 only for the supplementary sensitivity analysis |
 
 ### Figure index
 
@@ -26,7 +27,7 @@ These are analytical reconstructions, not copies of the published artwork.
 | 6 | Axelar measurement endpoints | None | Conceptual diagram |
 | 7 | Four latency distributions | Step 6 with source | `fig7.png`, `table6.tsv`; reconstructed bins |
 | 8 | Three component pairs | Step 6 with source | `fig8.png`, `table7.tsv`; separate from daily correlations |
-| 9 | Mixture fits and Q-Q diagnostic | Step 6 | `fig9_ad.png` from public B; `fig9.png` with source, panel c not numerically reproduced |
+| 9 | Mixture fits and Q-Q diagnostic | Steps 6-7 | Public B for (a,d), public C for (c); paired data needed for (b) and the combined figure. Primary n = 644. |
 
 The downloadable PFM data are not single-hop or Axelar inputs.
 
@@ -44,8 +45,9 @@ mkdir -p artifacts
 docker run --rm --network none --entrypoint python analyseibcpfm:figures -m unittest -v test_reproduction
 ```
 
-Expect three tests to pass: public window statistics, a synthetic two-height
-trace (including a failed transaction), and rejection of invalid traces.
+Expect four tests to pass: public PFM window statistics, a synthetic two-height
+trace (including a failed transaction), rejection of invalid traces, and
+separate checks of both interval C fits.
 Use fresh output names on repeat runs. The image includes the public CSV inputs listed below, the scripts and
 pinned dependencies. It does not include local raw input directories.
 
@@ -253,14 +255,16 @@ docker run --rm --network none --user "$(id -u):$(id -g)" \
 Local equivalent: `python draw_axelar.py --out artifacts/b`. The Q-Q
 panel uses the inverse fitted mixture CDF at (rank - 0.5)/644.
 
-For Figs. 7, 8 and all four panels of Fig. 9, **additional paired
+For Figs. 7, 8 and the combined four-panel Fig. 9, **additional paired
 observations are required**. Do not pair independently sorted columns.
 Provide `input/axelar.csv` with the original 651 rows: command_id,
 packet_src_channel, packet_dst_channel, packet_sequence, ibc_match_status,
 packet_timestamp, axelar_recv_time, approval_time,
 contract_call_executed_time and source_to_cce_seconds. The timestamps
-are ISO 8601 UTC. The script checks the 644 matched B durations against
-the public file before using the paired observations.
+are ISO 8601 UTC. The script checks both C samples and the matched B
+durations against the public files. The primary Axelar latency distributions,
+paired correlations and fits all use the same 644 matched transfers, even
+for outcomes observable without the Axelar receipt timestamp.
 
 ```sh
 docker run --rm --network none --user "$(id -u):$(id -g)" \
@@ -281,7 +285,48 @@ Local equivalent: `python draw_axelar.py --source input/axelar.csv --out artifac
 * `fits.tsv` reports model diagnostics. B uses step 4. B+C and C use a
   two-component Gaussian EM re-fit initialized from the observed extremes
   and Lloyd clustering, adding 1e-6 to each variance. B and B+C match
-  Table 9 at printed precision. **Panel 9(c) is diagnostic only:** C gives
-  AIC/BIC/KS 3717.5/3739.8/0.5244 versus 3782.0/3804.3/0.5241 reported.
-  The original fitting settings for C have not been verified. The
-  continuous approximation describes this discrete sample poorly.
+  the original Table 9 at printed precision. See step 7 for the distinction
+  between the primary and supplementary fits for C.
+
+## 7. Interval C: primary analysis and supplementary sensitivity check
+
+The original 651 transfers comprise 644 matched records and seven with
+`ibc_match_status=rpc_error` and no recorded Axelar receipt time. This
+flag denotes a measurement gap, not a transfer failure. No receipt times
+are imputed. A and B require a receipt timestamp. C uses only Ethereum
+Gateway approval and ContractCallExecuted timestamps, available for all
+651 transfers. The seven additional C observations are six at 24 s and
+one at 48 s. They enter **only the supplementary C sensitivity analysis**.
+This is not a second independent sample or a replacement for the primary
+cohort. Outcome and coverage counts retain all eligible records.
+
+[interval_c_counts.csv](data/interval_c_counts.csv) gives exact seconds
+and disjoint counts by match availability. Expand `matched_count` for
+the primary sample and the sum of both columns for the sensitivity sample.
+No transaction identifiers, timestamps or individual links to B are needed.
+Rebuild the image from step 1 after updating the repository.
+
+```sh
+docker run --rm --network none --user "$(id -u):$(id -g)" \
+  -v "$PWD/artifacts:/out" --entrypoint python analyseibcpfm:figures \
+  draw_axelar.py --interval-c --out /out/c
+```
+
+Local equivalent: `python draw_axelar.py --interval-c --out artifacts/c`.
+The output directory contains `interval_c.tsv`, primary `fig9c.png` and
+`fig9c.pdf`, and separate `supplement_interval_c.png` and
+`supplement_interval_c.pdf`. The 12-second display bins are not used
+for fitting. Both fits use the same five-parameter model from step 6.
+
+| Role | n | Mean (s) | Median (s) | p99 (s) | AIC | BIC | KS statistic |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Primary: matched only | 644 | 28.602 | 24 | 54.84 | 3717.5 | 3739.8 | 0.5244 |
+| Supplement: all observable C | 651 | 28.590 | 24 | 54.00 | 3782.0 | 3804.3 | 0.5241 |
+
+The 651-record re-fit reproduces the original Fig. 9(c) and Table 9 C
+diagnostics at their reported precision. This explains the discrepancy
+with the matched-only analysis without changing the fitting method.
+Do not rank fits using AIC or BIC across different samples. C is highly
+discrete; the large descriptive KS distance in both samples indicates
+that the continuous approximation is poor. No calibrated KS p-value is
+claimed for fitted parameters and tied observations.

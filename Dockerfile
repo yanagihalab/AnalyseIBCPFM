@@ -8,7 +8,7 @@ RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt
 
 COPY output/osmosis_pfm_trace/pfm_terminal_status.csv output/osmosis_pfm_trace/pfm_completion_time_stats.csv output/osmosis_pfm_trace/
 COPY output/osmosis_pfm_trace/plots_pies/pie_terminal_counts.csv output/osmosis_pfm_trace/plots_pies/pie_intermediate_counts.csv output/osmosis_pfm_trace/plots_pies/
-COPY data/direct_ack_bins.csv data/interval_b.csv data/
+COPY data/direct_ack_bins.csv data/interval_b.csv data/interval_c_counts.csv data/
 COPY reproduce_pfm.py extract_pfm.py fit_interval_b.py test_reproduction.py draw_routes.py draw_axelar.py ./
 USER 65534:65534
 ENTRYPOINT ["python", "reproduce_pfm.py"]
