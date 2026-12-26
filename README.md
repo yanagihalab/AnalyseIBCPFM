@@ -1,14 +1,17 @@
 # AnalyseIBCPFM
 
-Recompute Osmosis Packet Forward Middleware (PFM) send-to-acknowledgement
-times. The Axelar Interval B fit is a **separate analysis**, not a model
-fitted to the PFM sample.
+Recompute Osmosis Packet Forward Middleware (PFM) timings, single-hop IBC
+acknowledgements and Axelar latency statistics. These are separate samples.
+See the [duration data, cohort definitions and reuse scope](data/latency/)
+and [offline analysis](reproduce_latency.py). No node is needed for these CSVs.
 
 | Target | Input | Reproduction status |
 | --- | --- | --- |
 | Table 3, Osmosis height check | Public PFM CSV | Send-height restriction only, not a reconstruction of historical raw coverage |
 | Fig. 4, PFM histograms | Public PFM CSV | Three empirical views, plus a log-log CCDF as a fourth panel |
 | Raw PFM event extraction | User-supplied Osmosis blocks and execution results | Offline parser; historical raw JSON not bundled |
+| Single-hop IBC | [7,040 Osmosis sends](data/latency/single_hop.csv) | Step 8: two destinations, 7,039 ACKs and one timeout; not historical Fig. 3 |
+| Axelar correlations | [Paired durations](data/latency/axelar.csv) | Step 8: 644 matched transfers, daily fits and sensitivity checks |
 | Axelar Interval B mixtures | Public sorted duration column | Re-fit and diagnostic plot, not the original fitting environment |
 | Axelar Interval C | Public exact frequency table | Step 7: 644 matched transfers for the primary analysis, 651 only for the supplementary sensitivity analysis |
 
@@ -25,9 +28,9 @@ These are analytical reconstructions, not copies of the published artwork.
 | 4 | PFM time distribution | Step 3, all | `pfm.png`: panels a-c plus a new CCDF. Table 3 filter is a separate check. |
 | 5 | Final and intermediate chains | Step 5 | `fig5.png`: replot of published counts, all 2,873 sends |
 | 6 | Axelar measurement endpoints | None | Conceptual diagram |
-| 7 | Four latency distributions | Step 6 with source | `fig7.png`, `table6.tsv`; reconstructed bins |
-| 8 | Three component pairs | Step 6 with source | `fig8.png`, `table7.tsv`; separate from daily correlations |
-| 9 | Mixture fits and Q-Q diagnostic | Steps 6-7 | Public B for (a,d), public C for (c); paired data needed for (b) and the combined figure. Primary n = 644. |
+| 7 | Four latency distributions | Step 8, `--paper` | `fig7.png`, `table6.tsv`; reconstructed bins |
+| 8 | Three component pairs | Step 8, `--paper` | `fig8.png`, `table7.tsv`; separate from daily correlations |
+| 9 | Mixture fits and Q-Q diagnostic | Step 8, `--paper` | All four panels from paired durations and the public B column, primary n = 644. See step 7 for C sensitivity. |
 
 The downloadable PFM data are not single-hop or Axelar inputs.
 
@@ -42,12 +45,11 @@ git clone https://github.com/yanagihalab/AnalyseIBCPFM.git
 cd AnalyseIBCPFM
 docker build -t analyseibcpfm:figures .
 mkdir -p artifacts
-docker run --rm --network none --entrypoint python analyseibcpfm:figures -m unittest -v test_reproduction
+docker run --rm --network none --entrypoint python analyseibcpfm:figures -m unittest -v test_reproduction test_latency
 ```
 
-Expect four tests to pass: public PFM window statistics, a synthetic two-height
-trace (including a failed transaction), rejection of invalid traces, and
-separate checks of both interval C fits.
+Expect seven tests: four PFM/fit checks and three checks of single-hop
+bins, paired durations and daily correlations.
 Use fresh output names on repeat runs. The image includes the public CSV inputs listed below, the scripts and
 pinned dependencies. It does not include local raw input directories.
 
@@ -58,7 +60,7 @@ python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install --only-binary=:all: -r requirements.txt
 python -m pip check
-python -m unittest -v test_reproduction
+python -m unittest -v test_reproduction test_latency
 mkdir -p artifacts
 ```
 
@@ -255,9 +257,11 @@ docker run --rm --network none --user "$(id -u):$(id -g)" \
 Local equivalent: `python draw_axelar.py --out artifacts/b`. The Q-Q
 panel uses the inverse fitted mixture CDF at (rank - 0.5)/644.
 
-For Figs. 7, 8 and the combined four-panel Fig. 9, **additional paired
-observations are required**. Do not pair independently sorted columns.
-Provide `input/axelar.csv` with the original 651 rows: command_id,
+For Figs. 7, 8 and the combined four-panel Fig. 9, **use step 8** with
+the public paired durations. Do not pair independently sorted columns.
+The following alternative is only for checking the original timestamps,
+which are not distributed here. Supply a separate `input/axelar.csv`
+(not the duration CSV) with the original 651 rows: command_id,
 packet_src_channel, packet_dst_channel, packet_sequence, ibc_match_status,
 packet_timestamp, axelar_recv_time, approval_time,
 contract_call_executed_time and source_to_cce_seconds. The timestamps
@@ -296,7 +300,7 @@ flag denotes a measurement gap, not a transfer failure. No receipt times
 are imputed. A and B require a receipt timestamp. C uses only Ethereum
 Gateway approval and ContractCallExecuted timestamps, available for all
 651 transfers. The seven additional C observations are six at 24 s and
-one at 48 s. They enter **only the supplementary C sensitivity analysis**.
+one at 48 s. They enter **only supplementary analyses** (C here, C and total in step 8).
 This is not a second independent sample or a replacement for the primary
 cohort. Outcome and coverage counts retain all eligible records.
 
@@ -330,3 +334,29 @@ Do not rank fits using AIC or BIC across different samples. C is highly
 discrete; the large descriptive KS distance in both samples indicates
 that the continuous approximation is poor. No calibrated KS p-value is
 claimed for fitted parameters and tied observations.
+
+## 8. Reproduce the single-hop summaries and Axelar correlations
+
+Use a fresh output directory. Rebuild the image from step 1 if necessary.
+
+```sh
+python reproduce_latency.py --out artifacts/latency --references --paper
+```
+
+Or with Docker:
+
+```sh
+docker run --rm --network none --user "$(id -u):$(id -g)" \
+  -v "$PWD/artifacts:/out" --entrypoint python analyseibcpfm:figures \
+  reproduce_latency.py --out /out/latency --references --paper
+```
+
+* Default: `single_hop_summary.csv`, `daily.csv`, `correlations.csv`,
+  and two Matplotlib figures (`daily_correlation` and `sensitivity`, PNG/PDF).
+* `--references`: add `reassignment.csv` with cyclic shifts and 10,000 shuffles.
+* `--paper`: also generate Figs. 7-9, Tables 6-7 and `fits.tsv` from
+  the 644 matched transfers. This does not require the raw source file.
+
+The [data notes](data/latency/README.md) explain the two UTC windows,
+timeout handling, the difference between daily and transfer-level
+correlations, checksums and what is not included.
